@@ -16,7 +16,10 @@ As J is continuous J1=J2 therefore,σ1*E1=σ2*E2 therefore E2/E1=σ1/σ2,hence j
 **C1.**<br>
 σ1=0.9539833031874702<br>
 σ2=0.11415222188942574<br>
-Residual RMS (mV) = 24.477379550074936
+Residual RMS (mV) = 24.477379550074936<br>
+<img width="922" height="577" alt="image" src="https://github.com/user-attachments/assets/8f919991-8817-458f-b323-54a35d827328" />
+
+
 
 **C2.**<br>
 By inspecting the residual plot,<br>
@@ -29,6 +32,8 @@ The residual RMS is 24.5 mV, about 4.9 times noise_std (5 mV)
 Residual RMS (mV) = 4.370229669411399<br>
 v0 (mV) = -58.49443286204181<br>
 <br>
+<img width="925" height="576" alt="image" src="https://github.com/user-attachments/assets/67e572b0-3439-4e66-8a64-bd81b941ad94" />
+
 The new residual plot shows no trend: the points scatter on both sides of zero with no long runs, and the largest residual is about 11 mV.The RMS of 4.37 mV is close to noise_std = 5 mV (ratio about 0.87),<br>
 In the offset=False fit the RMS was 24.5 mV, about 4.9 times noise_std. I trust the offset=True model, because its errors look like pure noise and are about 6 times smaller. It also includes a constant voltage offset, which the data clearly needs.
 
