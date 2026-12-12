@@ -1,0 +1,88 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x56ea7ae01f20 .scope module, "tb_subtractor" "tb_subtractor" 2 4;
+ .timescale -9 -12;
+v0x56ea7ae1a2d0_0 .var/s "A", 2 0;
+v0x56ea7ae1a3b0_0 .var/s "B", 2 0;
+v0x56ea7ae1a450_0 .net/s "diff", 3 0, L_0x56ea7ae1adc0;  1 drivers
+v0x56ea7ae1a4f0_0 .net "eq", 0 0, L_0x56ea7ae1b110;  1 drivers
+v0x56ea7ae1a590_0 .net "gt", 0 0, L_0x56ea7ae1af90;  1 drivers
+v0x56ea7ae1a630_0 .net "lt", 0 0, L_0x56ea7ae1b200;  1 drivers
+S_0x56ea7ae020b0 .scope module, "uut" "subtractor" 2 11, 3 2 0, S_0x56ea7ae01f20;
+ .timescale 0 0;
+    .port_info 0 /INPUT 3 "A";
+    .port_info 1 /INPUT 3 "B";
+    .port_info 2 /OUTPUT 4 "diff";
+    .port_info 3 /OUTPUT 1 "gt";
+    .port_info 4 /OUTPUT 1 "eq";
+    .port_info 5 /OUTPUT 1 "lt";
+L_0x56ea7ae1ab20 .functor NOT 4, L_0x56ea7ae1aa00, C4<0000>, C4<0000>, C4<0000>;
+v0x56ea7adc6490_0 .net/s "A", 2 0, v0x56ea7ae1a2d0_0;  1 drivers
+v0x56ea7ae197c0_0 .net/s "A_ext", 3 0, L_0x56ea7ae1a820;  1 drivers
+v0x56ea7ae198a0_0 .net/s "B", 2 0, v0x56ea7ae1a3b0_0;  1 drivers
+v0x56ea7ae19960_0 .net/s "B_ext", 3 0, L_0x56ea7ae1aa00;  1 drivers
+v0x56ea7ae19a40_0 .net/s "B_neg", 3 0, L_0x56ea7ae1abe0;  1 drivers
+v0x56ea7ae19b70_0 .net *"_ivl_1", 0 0, L_0x56ea7ae1a700;  1 drivers
+L_0x7b822e8b8018 .functor BUFT 1, C4<0001>, C4<0>, C4<0>, C4<0>;
+v0x56ea7ae19c50_0 .net/2u *"_ivl_10", 3 0, L_0x7b822e8b8018;  1 drivers
+v0x56ea7ae19d30_0 .net *"_ivl_5", 0 0, L_0x56ea7ae1a910;  1 drivers
+v0x56ea7ae19e10_0 .net *"_ivl_8", 3 0, L_0x56ea7ae1ab20;  1 drivers
+v0x56ea7ae19ef0_0 .net/s "diff", 3 0, L_0x56ea7ae1adc0;  alias, 1 drivers
+v0x56ea7ae19fd0_0 .net "eq", 0 0, L_0x56ea7ae1b110;  alias, 1 drivers
+v0x56ea7ae1a090_0 .net "gt", 0 0, L_0x56ea7ae1af90;  alias, 1 drivers
+v0x56ea7ae1a150_0 .net "lt", 0 0, L_0x56ea7ae1b200;  alias, 1 drivers
+L_0x56ea7ae1a700 .part v0x56ea7ae1a2d0_0, 2, 1;
+L_0x56ea7ae1a820 .concat [ 3 1 0 0], v0x56ea7ae1a2d0_0, L_0x56ea7ae1a700;
+L_0x56ea7ae1a910 .part v0x56ea7ae1a3b0_0, 2, 1;
+L_0x56ea7ae1aa00 .concat [ 3 1 0 0], v0x56ea7ae1a3b0_0, L_0x56ea7ae1a910;
+L_0x56ea7ae1abe0 .arith/sum 4, L_0x56ea7ae1ab20, L_0x7b822e8b8018;
+L_0x56ea7ae1adc0 .arith/sum 4, L_0x56ea7ae1a820, L_0x56ea7ae1abe0;
+L_0x56ea7ae1af90 .cmp/gt.s 3, v0x56ea7ae1a2d0_0, v0x56ea7ae1a3b0_0;
+L_0x56ea7ae1b110 .cmp/eq 3, v0x56ea7ae1a2d0_0, v0x56ea7ae1a3b0_0;
+L_0x56ea7ae1b200 .cmp/gt.s 3, v0x56ea7ae1a3b0_0, v0x56ea7ae1a2d0_0;
+    .scope S_0x56ea7ae01f20;
+T_0 ;
+    %vpi_call 2 21 "$dumpfile", "subtractor.vcd" {0 0 0};
+    %vpi_call 2 22 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x56ea7ae01f20 {0 0 0};
+    %vpi_call 2 24 "$monitor", "Time=%0t | A=%0d | B=%0d | Diff=%0d | gt=%b eq=%b lt=%b", $time, v0x56ea7ae1a2d0_0, v0x56ea7ae1a3b0_0, v0x56ea7ae1a450_0, v0x56ea7ae1a590_0, v0x56ea7ae1a4f0_0, v0x56ea7ae1a630_0 {0 0 0};
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x56ea7ae1a2d0_0, 0, 3;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0x56ea7ae1a3b0_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x56ea7ae1a2d0_0, 0, 3;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x56ea7ae1a3b0_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 6, 0, 3;
+    %store/vec4 v0x56ea7ae1a2d0_0, 0, 3;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0x56ea7ae1a3b0_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x56ea7ae1a2d0_0, 0, 3;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x56ea7ae1a3b0_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x56ea7ae1a2d0_0, 0, 3;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x56ea7ae1a3b0_0, 0, 3;
+    %delay 10000, 0;
+    %vpi_call 2 42 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "testbench.v";
+    "subtractor.v";
