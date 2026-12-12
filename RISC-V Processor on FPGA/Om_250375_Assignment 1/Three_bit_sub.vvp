@@ -1,0 +1,46 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001d3685b2ce0 .scope module, "subtractor3" "subtractor3" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 3 "A";
+    .port_info 1 /INPUT 3 "B";
+    .port_info 2 /OUTPUT 3 "diff";
+    .port_info 3 /OUTPUT 1 "overflow";
+o000001d3685e6fd8 .functor BUFZ 3, C4<zzz>; HiZ drive
+L_000001d368598db0 .functor NOT 3, o000001d3685e6fd8, C4<000>, C4<000>, C4<000>;
+L_000001d36859e270 .functor XOR 1, L_000001d3685e1c70, L_000001d3685e1950, C4<0>, C4<0>;
+L_000001d3685b3c50 .functor XOR 1, L_000001d3685e1ef0, L_000001d3685e2210, C4<0>, C4<0>;
+L_000001d3685b2fa0 .functor AND 1, L_000001d36859e270, L_000001d3685b3c50, C4<1>, C4<1>;
+o000001d3685e6fa8 .functor BUFZ 3, C4<zzz>; HiZ drive
+v000001d3685b34d0_0 .net/s "A", 2 0, o000001d3685e6fa8;  0 drivers
+v000001d36859e1d0_0 .net/s "B", 2 0, o000001d3685e6fd8;  0 drivers
+v000001d368598d10_0 .net *"_ivl_0", 2 0, L_000001d368598db0;  1 drivers
+v000001d36859bb90_0 .net *"_ivl_11", 0 0, L_000001d3685e1950;  1 drivers
+v000001d36859bc30_0 .net *"_ivl_12", 0 0, L_000001d36859e270;  1 drivers
+v000001d36859bcd0_0 .net *"_ivl_15", 0 0, L_000001d3685e1ef0;  1 drivers
+v000001d36859bd70_0 .net *"_ivl_17", 0 0, L_000001d3685e2210;  1 drivers
+v000001d3685b2e70_0 .net *"_ivl_18", 0 0, L_000001d3685b3c50;  1 drivers
+L_000001d36862c028 .functor BUFT 1, C4<001>, C4<0>, C4<0>, C4<0>;
+v000001d3685e1db0_0 .net/2u *"_ivl_2", 2 0, L_000001d36862c028;  1 drivers
+v000001d3685e1b30_0 .net *"_ivl_9", 0 0, L_000001d3685e1c70;  1 drivers
+v000001d3685e20d0_0 .net "b_neg", 2 0, L_000001d3685e1bd0;  1 drivers
+v000001d3685e19f0_0 .net/s "diff", 2 0, L_000001d3685e14f0;  1 drivers
+v000001d3685e1e50_0 .net "overflow", 0 0, L_000001d3685b2fa0;  1 drivers
+L_000001d3685e1bd0 .arith/sum 3, L_000001d368598db0, L_000001d36862c028;
+L_000001d3685e14f0 .arith/sum 3, o000001d3685e6fa8, L_000001d3685e1bd0;
+L_000001d3685e1c70 .part o000001d3685e6fa8, 2, 1;
+L_000001d3685e1950 .part o000001d3685e6fd8, 2, 1;
+L_000001d3685e1ef0 .part o000001d3685e6fa8, 2, 1;
+L_000001d3685e2210 .part L_000001d3685e14f0, 2, 1;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "Three_bit_sub.v";
