@@ -1,0 +1,68 @@
+$date
+	Thu Dec 10 16:12:50 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ns
+$end
+$scope module tb $end
+$var wire 4 ! diff [3:0] $end
+$var reg 3 " a [2:0] $end
+$var reg 3 # b [2:0] $end
+$scope module uut $end
+$var wire 3 $ a [2:0] $end
+$var wire 3 % b [2:0] $end
+$var wire 4 & b_complement [3:0] $end
+$var wire 1 ' c1 $end
+$var wire 1 ( c2 $end
+$var wire 1 ) c3 $end
+$var wire 4 * diff [3:0] $end
+$var wire 4 + b_neg [3:0] $end
+$var wire 4 , a_ext [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b11 ,
+b1111 +
+b10 *
+1)
+1(
+1'
+b1110 &
+b1 %
+b11 $
+b1 #
+b11 "
+b10 !
+$end
+#10
+b10 +
+b0 !
+b0 *
+0'
+b1 &
+b110 #
+b110 %
+b1110 ,
+b110 "
+b110 $
+#20
+1)
+b1101 +
+b1001 !
+b1001 *
+0(
+b1100 &
+b11 #
+b11 %
+b1100 ,
+b100 "
+b100 $
+#30
