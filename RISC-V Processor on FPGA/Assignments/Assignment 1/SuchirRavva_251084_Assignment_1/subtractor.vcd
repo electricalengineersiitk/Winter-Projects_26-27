@@ -1,0 +1,112 @@
+$date
+	Sat Dec 12 13:40:21 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_subtractor $end
+$var wire 4 ! D [3:0] $end
+$var reg 3 " A [2:0] $end
+$var reg 3 # B [2:0] $end
+$var reg 4 $ expected [3:0] $end
+$var integer 32 % failed [31:0] $end
+$var integer 32 & passed [31:0] $end
+$scope module uut $end
+$var wire 3 ' A [2:0] $end
+$var wire 3 ( B [2:0] $end
+$var wire 4 ) D [3:0] $end
+$var wire 4 * B_ext [3:0] $end
+$var wire 4 + A_ext [3:0] $end
+$upscope $end
+$scope task test $end
+$var reg 3 , a_in [2:0] $end
+$var reg 3 - b_in [2:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b1 -
+b11 ,
+b11 +
+b1 *
+b10 )
+b1 (
+b11 '
+b0 &
+b0 %
+bx $
+b1 #
+b11 "
+b10 !
+$end
+#10000
+b10 *
+b0 !
+b0 )
+b10 +
+b10 #
+b10 (
+b10 "
+b10 '
+b10 -
+b10 ,
+b1 &
+b10 $
+#20000
+b1011 !
+b1011 )
+b1101 +
+b101 "
+b101 '
+b101 ,
+b10 &
+b0 $
+#30000
+b1100 *
+b111 !
+b111 )
+b11 +
+b100 #
+b100 (
+b11 "
+b11 '
+b100 -
+b11 ,
+b11 &
+b1011 $
+#40000
+b11 *
+b1001 !
+b1001 )
+b1100 +
+b11 #
+b11 (
+b100 "
+b100 '
+b11 -
+b100 ,
+b100 &
+b111 $
+#50000
+b0 *
+b0 !
+b0 )
+b0 +
+b0 #
+b0 (
+b0 "
+b0 '
+b0 -
+b0 ,
+b101 &
+b1001 $
+#60000
+b110 &
+b0 $
