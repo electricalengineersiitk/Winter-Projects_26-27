@@ -1,0 +1,72 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 9;
+:vpi_module "C:\Users\JEETDE~1\DOWNLO~1\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\Users\JEETDE~1\DOWNLO~1\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\Users\JEETDE~1\DOWNLO~1\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\Users\JEETDE~1\DOWNLO~1\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\Users\JEETDE~1\DOWNLO~1\iverilog\lib\ivl\va_math.vpi";
+:vpi_module "C:\Users\JEETDE~1\DOWNLO~1\iverilog\lib\ivl\v2009.vpi";
+S_0000016b61786920 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0000016b61786cc0 .scope module, "tb_subtractor" "tb_subtractor" 3 4;
+ .timescale -9 -9;
+v0000016b617e1870_0 .var/s "A", 2 0;
+v0000016b617e1910_0 .var/s "B", 2 0;
+v0000016b617e19b0_0 .net/s "D", 3 0, L_0000016b61793640;  1 drivers
+S_0000016b61796690 .scope module, "uut" "subtractor" 3 11, 4 2 0, S_0000016b61786cc0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 3 "A";
+    .port_info 1 /INPUT 3 "B";
+    .port_info 2 /OUTPUT 4 "D";
+L_0000016b61786550 .functor NOT 4, L_0000016b61792ba0, C4<0000>, C4<0000>, C4<0000>;
+v0000016b617633c0_0 .net/s "A", 2 0, v0000016b617e1870_0;  1 drivers
+v0000016b61762fd0_0 .net/s "A_ext", 3 0, L_0000016b61792a60;  1 drivers
+v0000016b6174b8f0_0 .net/s "B", 2 0, v0000016b617e1910_0;  1 drivers
+v0000016b61785ff0_0 .net/s "B_ext", 3 0, L_0000016b61792ba0;  1 drivers
+v0000016b61786e50_0 .net/s "D", 3 0, L_0000016b61793640;  alias, 1 drivers
+v0000016b61786ef0_0 .net *"_ivl_1", 0 0, L_0000016b61792c40;  1 drivers
+v0000016b61796820_0 .net *"_ivl_10", 3 0, L_0000016b61793500;  1 drivers
+L_0000016b617e1a58 .functor BUFT 1, C4<0001>, C4<0>, C4<0>, C4<0>;
+v0000016b617968c0_0 .net/2u *"_ivl_12", 3 0, L_0000016b617e1a58;  1 drivers
+v0000016b61796960_0 .net *"_ivl_5", 0 0, L_0000016b61792ce0;  1 drivers
+v0000016b61796a00_0 .net *"_ivl_8", 3 0, L_0000016b61786550;  1 drivers
+L_0000016b61792c40 .part v0000016b617e1870_0, 2, 1;
+L_0000016b61792a60 .concat [ 3 1 0 0], v0000016b617e1870_0, L_0000016b61792c40;
+L_0000016b61792ce0 .part v0000016b617e1910_0, 2, 1;
+L_0000016b61792ba0 .concat [ 3 1 0 0], v0000016b617e1910_0, L_0000016b61792ce0;
+L_0000016b61793500 .arith/sum 4, L_0000016b61792a60, L_0000016b61786550;
+L_0000016b61793640 .arith/sum 4, L_0000016b61793500, L_0000016b617e1a58;
+    .scope S_0000016b61786cc0;
+T_0 ;
+    %vpi_call/w 3 15 "$dumpfile", "subtractor.vcd" {0 0 0};
+    %vpi_call/w 3 16 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000016b61786cc0 {0 0 0};
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0000016b617e1870_0, 0, 3;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0000016b617e1910_0, 0, 3;
+    %delay 10, 0;
+    %vpi_call/w 3 21 "$display", "A = %d, B = %d, D = %d", v0000016b617e1870_0, v0000016b617e1910_0, v0000016b617e19b0_0 {0 0 0};
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0000016b617e1870_0, 0, 3;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0000016b617e1910_0, 0, 3;
+    %delay 10, 0;
+    %vpi_call/w 3 26 "$display", "A = %d, B = %d, D = %d", v0000016b617e1870_0, v0000016b617e1910_0, v0000016b617e19b0_0 {0 0 0};
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0000016b617e1870_0, 0, 3;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0000016b617e1910_0, 0, 3;
+    %delay 10, 0;
+    %vpi_call/w 3 31 "$display", "A = %d, B = %d, D = %d", v0000016b617e1870_0, v0000016b617e1910_0, v0000016b617e19b0_0 {0 0 0};
+    %vpi_call/w 3 33 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "tb_subtractor.v";
+    "subtractor.v";
