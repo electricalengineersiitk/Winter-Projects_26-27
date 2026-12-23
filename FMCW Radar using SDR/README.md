@@ -5,7 +5,7 @@
 | Role | Name |
 | :--- | :--- |
 | **Project Advisor** | Professor Nagaditya Poluri |
-| **Mentors** | Utham, Marut Garg, Lalit Meena |
+| **Mentors** | Marut Garg, Utham, Lalit Meena |
 
 
 ---
