@@ -1,0 +1,13 @@
+[*]
+[dumpfile] "alu.vcd"
+[timestart] 0
+[size] 1600 600
+*-15.000000 0
+@28
+alu_tb.alu_ctrl[3:0]
+@22
+alu_tb.a[31:0]
+alu_tb.b[31:0]
+alu_tb.result[31:0]
+@28
+alu_tb.zero
