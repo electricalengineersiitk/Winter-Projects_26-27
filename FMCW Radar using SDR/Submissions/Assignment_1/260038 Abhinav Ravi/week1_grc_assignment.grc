@@ -1,0 +1,269 @@
+options:
+  parameters:
+    id: week1_grc_assignment
+    author: Abhinav Ravi (260038)
+    title: Week 1 | Sawtooth chirp
+    generate_options: qt_gui
+    output_language: python
+  states:
+    coordinate:
+    - 8
+    - 12
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '32000'
+  states:
+    coordinate:
+    - 208
+    - 12
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable_qtgui_range
+  parameters:
+    start: '-24000'
+    stop: '24000'
+    step: '100'
+    value: '1000'
+    label: Frequency (Hz)
+    gui_hint: 0,0,1,2
+    rangeType: float
+  states:
+    coordinate:
+    - 376
+    - 12
+    rotation: 0
+    state: disabled
+- name: tone
+  id: analog_sig_source_x
+  parameters:
+    type: complex
+    freq: freq
+    waveform: analog.GR_COS_WAVE
+  states:
+    coordinate:
+    - 32
+    - 200
+    rotation: 0
+    state: disabled
+- name: noise_amp
+  id: variable_qtgui_range
+  parameters:
+    start: '0'
+    stop: '4'
+    step: '0.05'
+    value: '0.3'
+    label: Noise amplitude
+    gui_hint: 1,0,1,2
+    rangeType: float
+  states:
+    coordinate:
+    - 600
+    - 12
+    rotation: 0
+    state: enabled
+- name: noise
+  id: analog_noise_source_x
+  parameters:
+    type: complex
+    amp: noise_amp
+    seed: '42'
+  states:
+    coordinate:
+    - 288
+    - 488
+    rotation: 0
+    state: enabled
+- name: sum_signal
+  id: blocks_add_xx
+  parameters:
+    type: complex
+    num_inputs: '2'
+  states:
+    coordinate:
+    - 536
+    - 376
+    rotation: 0
+    state: enabled
+- name: sweep_rate
+  id: variable_qtgui_range
+  parameters:
+    start: '0.5'
+    stop: '4'
+    step: '0.1'
+    value: '1'
+    label: Sweep rate (Hz)
+    gui_hint: 0,0,1,1
+    rangeType: float
+  states:
+    coordinate:
+    - 824
+    - 12
+    rotation: 0
+    state: enabled
+- name: bw
+  id: variable_qtgui_range
+  parameters:
+    start: '2000'
+    stop: '10000'
+    step: '100'
+    value: '5000'
+    label: Bandwidth (Hz)
+    gui_hint: 0,1,1,1
+    rangeType: float
+  states:
+    coordinate:
+    - 1048
+    - 12
+    rotation: 0
+    state: enabled
+- name: ramp
+  id: analog_sig_source_x
+  parameters:
+    type: float
+    freq: sweep_rate
+    waveform: analog.GR_SAW_WAVE
+    amp: '1'
+    offset: '0'
+  states:
+    coordinate:
+    - 32
+    - 344
+    rotation: 0
+    state: enabled
+- name: oscillator
+  id: blocks_vco_c
+  parameters:
+    samp_rate: samp_rate
+    sensitivity: 2 * 3.14159 * bw
+    amplitude: '1'
+  states:
+    coordinate:
+    - 272
+    - 360
+    rotation: 0
+    state: enabled
+- name: waterfall
+  id: qtgui_waterfall_sink_x
+  parameters:
+    type: complex
+    name: Chirp waterfall
+    fftsize: '512'
+    int_min: '-80'
+    int_max: '0'
+    update_time: '0.01'
+    color1: '1'
+    gui_hint: 3,0,1,2
+  states:
+    coordinate:
+    - 960
+    - 520
+    rotation: 0
+    state: enabled
+- name: pace
+  id: blocks_throttle2
+  parameters:
+    type: complex
+    samples_per_second: samp_rate
+    limit: items
+    maximum: '512'
+  states:
+    coordinate:
+    - 688
+    - 368
+    rotation: 0
+    state: enabled
+- name: scope
+  id: qtgui_time_sink_x
+  parameters:
+    type: complex
+    name: Complex samples
+    size: '128'
+    ymin: '-1.8'
+    ymax: '1.8'
+    grid: 'True'
+    label1: I (real)
+    label2: Q (imaginary)
+    gui_hint: 2,0,1,1
+  states:
+    coordinate:
+    - 960
+    - 184
+    rotation: 0
+    state: enabled
+- name: spectrum
+  id: qtgui_freq_sink_x
+  parameters:
+    type: complex
+    name: Spectrum | 4096 points
+    fftsize: '4096'
+    grid: 'True'
+    ymin: '-70'
+    ymax: '5'
+    average: '0.1'
+    legend: 'False'
+    gui_hint: 2,1,1,1
+  states:
+    coordinate:
+    - 960
+    - 352
+    rotation: 0
+    state: enabled
+- name: viridis
+  id: snippet
+  parameters:
+    section: main_after_init
+    code: "# Map the live White Hot canvas to Viridis without changing the FFT data.\n\
+      from PyQt5 import QtWidgets, QtGui, QtCore\nfrom matplotlib import colormaps\n\
+      palette = [QtGui.qRgb(*rgb[:3]) for rgb in colormaps['viridis'](range(256),\
+      \ bytes=True)]\ncanvas = next(w for w in self._waterfall_win.findChildren(QtWidgets.QWidget)\
+      \ if w.inherits('QwtPlotCanvas'))\noverlay = QtWidgets.QLabel(canvas.parentWidget())\n\
+      overlay.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents)\ndef refresh():\n\
+      \    overlay.setGeometry(canvas.geometry())\n    gray = canvas.grab().toImage().convertToFormat(QtGui.QImage.Format_Grayscale8)\n\
+      \    pixels = QtGui.QImage(gray.constBits(), gray.width(), gray.height(), gray.bytesPerLine(),\
+      \ QtGui.QImage.Format_Indexed8)\n    pixels.setColorTable(palette)\n    pixels.setDevicePixelRatio(gray.devicePixelRatio())\n\
+      \    overlay.setPixmap(QtGui.QPixmap.fromImage(pixels))\n    overlay.show()\n\
+      \    overlay.raise_()\nself.palette_timer = QtCore.QTimer(self)\nself.palette_timer.timeout.connect(refresh)\n\
+      self.palette_timer.start(30)\n"
+  states:
+    coordinate:
+    - 480
+    - 608
+    rotation: 0
+    state: enabled
+connections:
+- - noise
+  - '0'
+  - sum_signal
+  - '1'
+- - sum_signal
+  - '0'
+  - pace
+  - '0'
+- - ramp
+  - '0'
+  - oscillator
+  - '0'
+- - oscillator
+  - '0'
+  - sum_signal
+  - '0'
+- - pace
+  - '0'
+  - waterfall
+  - '0'
+- - pace
+  - '0'
+  - scope
+  - '0'
+- - pace
+  - '0'
+  - spectrum
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
