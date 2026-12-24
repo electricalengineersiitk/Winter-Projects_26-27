@@ -1,0 +1,9 @@
+--- Register File Simulation Log ---
+PASS | Initial x0 | time=1000 | r1=00000000 | r2=00000000
+PASS | Read x5 and x10 | time=31000 | r1=12345678 | r2=abcdef01
+PASS | Combinational swap | time=32000 | r1=abcdef01 | r2=12345678
+PASS | rite disabled (we=0) | time=46000 | r1=12345678 | r2=12345678
+PASS | Write on posedge clk | time=56000 | r1=55aa55aa | r2=12345678
+PASS | Write x0 stays zero | time=66000 | r1=00000000 | r2=00000000
+------------------------------------
+ALL TESTS PASSED
