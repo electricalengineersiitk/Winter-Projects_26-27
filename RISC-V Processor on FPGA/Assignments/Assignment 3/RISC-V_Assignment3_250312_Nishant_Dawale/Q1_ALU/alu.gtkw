@@ -1,0 +1,15 @@
+[*] GTKWave save file: open with  gtkwave alu.gtkw
+[dumpfile] "alu.vcd"
+[size] 1600 700
+@820
+alu_tb.op[39:0]
+@28
+alu_tb.alu_ctrl[3:0]
+@22
+alu_tb.a[31:0]
+alu_tb.b[31:0]
+alu_tb.result[31:0]
+@424
+alu_tb.result[31:0]
+@28
+alu_tb.zero

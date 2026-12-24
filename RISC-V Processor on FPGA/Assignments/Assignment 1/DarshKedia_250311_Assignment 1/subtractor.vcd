@@ -1,0 +1,64 @@
+$date
+	Sat Dec 12 20:05:25 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module subtractor_tb $end
+$var wire 4 ! diff [3:0] $end
+$var reg 3 " a [2:0] $end
+$var reg 3 # b [2:0] $end
+$scope module uut $end
+$var wire 3 $ a [2:0] $end
+$var wire 3 % b [2:0] $end
+$var wire 4 & diff [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b10 &
+b1 %
+b11 $
+b1 #
+b11 "
+b10 !
+$end
+#10000
+b101 #
+b101 %
+b101 !
+b101 &
+b10 "
+b10 $
+#20000
+b0 !
+b0 &
+b10 #
+b10 %
+#30000
+b101 #
+b101 %
+b0 !
+b0 &
+b101 "
+b101 $
+#40000
+b11 #
+b11 %
+b1110 !
+b1110 &
+b1 "
+b1 $
+#50000
+b1001 !
+b1001 &
+b100 "
+b100 $
+#60000
