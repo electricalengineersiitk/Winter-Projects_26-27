@@ -1,0 +1,1 @@
+I predict that the model will locate defects near the edge more accurately because ERT is generally more sensitive to defects near the boundary (one can informally say due to more current), producing stronger voltage changes that may make localisation easier.
