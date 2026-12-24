@@ -1,0 +1,1 @@
+I predict that the ridge model using absolute voltage changes will estimate defects farther from the centre more accurately than defects near the centre. I also expect the fitted predictions to be concentrated somewhat closer to the centre than the true defect positions.
