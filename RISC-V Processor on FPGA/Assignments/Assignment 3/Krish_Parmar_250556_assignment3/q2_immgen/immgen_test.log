@@ -1,0 +1,23 @@
+VCD info: dumpfile immgen.vcd opened for output.
+PASS ADDI +5: instr=00508113 imm=00000005
+PASS ADDI -1: instr=fff08113 imm=ffffffff
+PASS ADDI +2047: instr=7ff08113 imm=000007ff
+PASS ADDI -2048: instr=80008113 imm=fffff800
+PASS LW +100: instr=0641a203 imm=00000064
+PASS LW -4: instr=ffc1a203 imm=fffffffc
+PASS SW +8: instr=0063a423 imm=00000008
+PASS SW +2047: instr=7e63afa3 imm=000007ff
+PASS SW -4: instr=fe63ae23 imm=fffffffc
+PASS SW -2048: instr=8063a023 imm=fffff800
+PASS BEQ +8: instr=00208463 imm=00000008
+PASS BEQ +4094: instr=7e208fe3 imm=00000ffe
+PASS BEQ -8: instr=fe208ce3 imm=fffffff8
+PASS BEQ -4096: instr=80208063 imm=fffff000
+PASS BEQ bit zero: instr=2a2085e3 imm=00000aaa
+PASS B bit 0
+PASS R ADD: instr=002081b3 imm=00000000
+PASS LUI: instr=123452b7 imm=00000000
+PASS JAL: instr=fffff0ef imm=00000000
+PASS All ones: instr=ffffffff imm=00000000
+ALL IMMGEN TESTS PASSED
+immgen_tb.v:53: $finish called at 190000 (1ps)
