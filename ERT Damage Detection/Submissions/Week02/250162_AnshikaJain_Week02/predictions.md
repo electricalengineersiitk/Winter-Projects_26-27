@@ -1,0 +1,3 @@
+# PART C4: PREDICTION
+At the best $\lambda$, the model should locate defects near the edge (distance > 0.6) more accurately than defects near the centre (distance < 0.4).
+Reasoning: This is because boundary voltages are much more sensitive to defects near the edge (approx 20 times larger signal) while signals from the centre are weak and easily swamped by noise, as observed from data in B2, and the fig2.

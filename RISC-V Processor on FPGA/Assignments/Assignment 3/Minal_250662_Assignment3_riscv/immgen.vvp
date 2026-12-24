@@ -1,0 +1,379 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000026a1e61aa00 .scope module, "immgen_tb" "immgen_tb" 2 2;
+ .timescale -9 -12;
+v0000026a1e680c40_0 .net "imm", 31 0, v0000026a1e61f8e0_0;  1 drivers
+v0000026a1e6807e0_0 .var "instr", 31 0;
+S_0000026a1e61f5c0 .scope task, "check" "check" 2 32, 2 32 0, S_0000026a1e61aa00;
+ .timescale -9 -12;
+v0000026a1e619430_0 .var "expected", 31 0;
+v0000026a1e5daea0_0 .var "instruction", 31 0;
+v0000026a1e5daf40_0 .var "label_text", 191 0;
+TD_immgen_tb.check ;
+    %load/vec4 v0000026a1e5daea0_0;
+    %store/vec4 v0000026a1e6807e0_0, 0, 32;
+    %delay 10000, 0;
+    %load/vec4 v0000026a1e680c40_0;
+    %load/vec4 v0000026a1e619430_0;
+    %cmp/ne;
+    %jmp/0xz  T_0.0, 6;
+    %vpi_call 2 39 "$display", "FAIL %0s: got %h expected %h", v0000026a1e5daf40_0, v0000026a1e680c40_0, v0000026a1e619430_0 {0 0 0};
+    %jmp T_0.1;
+T_0.0 ;
+    %vpi_call 2 41 "$display", "PASS %0s: imm=%h", v0000026a1e5daf40_0, v0000026a1e680c40_0 {0 0 0};
+T_0.1 ;
+    %end;
+S_0000026a1e61f750 .scope module, "dut" "immgen" 2 5, 3 1 0, S_0000026a1e61aa00;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 32 "instr";
+    .port_info 1 /OUTPUT 32 "imm";
+v0000026a1e61f8e0_0 .var "imm", 31 0;
+v0000026a1e61ab90_0 .net "instr", 31 0, v0000026a1e6807e0_0;  1 drivers
+E_0000026a1e61c7e0 .event anyedge, v0000026a1e61ab90_0;
+S_0000026a1e62d3a0 .scope function.vec4.s32, "make_b" "make_b" 2 26, 2 26 0, S_0000026a1e61aa00;
+ .timescale -9 -12;
+; Variable make_b is vec4 return value of scope S_0000026a1e62d3a0
+v0000026a1e62d530_0 .var "v", 12 0;
+v0000026a1e62d5d0_0 .var/i "value", 31 0;
+TD_immgen_tb.make_b ;
+    %load/vec4 v0000026a1e62d5d0_0;
+    %pad/s 13;
+    %store/vec4 v0000026a1e62d530_0, 0, 13;
+    %load/vec4 v0000026a1e62d530_0;
+    %parti/s 1, 12, 5;
+    %load/vec4 v0000026a1e62d530_0;
+    %parti/s 6, 5, 4;
+    %concat/vec4; draw_concat_vec4
+    %concati/vec4 1, 0, 5;
+    %concati/vec4 2, 0, 5;
+    %concati/vec4 0, 0, 3;
+    %load/vec4 v0000026a1e62d530_0;
+    %parti/s 4, 1, 2;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0000026a1e62d530_0;
+    %parti/s 1, 11, 5;
+    %concat/vec4; draw_concat_vec4
+    %concati/vec4 99, 0, 7;
+    %ret/vec4 0, 0, 32;  Assign to make_b (store_vec4_to_lval)
+    %end;
+S_0000026a1e62d670 .scope function.vec4.s32, "make_i" "make_i" 2 8, 2 8 0, S_0000026a1e61aa00;
+ .timescale -9 -12;
+; Variable make_i is vec4 return value of scope S_0000026a1e62d670
+v0000026a1e680010_0 .var "v", 11 0;
+v0000026a1e6800b0_0 .var/i "value", 31 0;
+TD_immgen_tb.make_i ;
+    %load/vec4 v0000026a1e6800b0_0;
+    %pad/s 12;
+    %store/vec4 v0000026a1e680010_0, 0, 12;
+    %load/vec4 v0000026a1e680010_0;
+    %concati/vec4 1, 0, 5;
+    %concati/vec4 0, 0, 3;
+    %concati/vec4 2, 0, 5;
+    %concati/vec4 19, 0, 7;
+    %ret/vec4 0, 0, 32;  Assign to make_i (store_vec4_to_lval)
+    %end;
+S_0000026a1e680150 .scope function.vec4.s32, "make_lw" "make_lw" 2 14, 2 14 0, S_0000026a1e61aa00;
+ .timescale -9 -12;
+; Variable make_lw is vec4 return value of scope S_0000026a1e680150
+v0000026a1e680380_0 .var "v", 11 0;
+v0000026a1e680420_0 .var/i "value", 31 0;
+TD_immgen_tb.make_lw ;
+    %load/vec4 v0000026a1e680420_0;
+    %pad/s 12;
+    %store/vec4 v0000026a1e680380_0, 0, 12;
+    %load/vec4 v0000026a1e680380_0;
+    %concati/vec4 1, 0, 5;
+    %concati/vec4 2, 0, 3;
+    %concati/vec4 2, 0, 5;
+    %concati/vec4 3, 0, 7;
+    %ret/vec4 0, 0, 32;  Assign to make_lw (store_vec4_to_lval)
+    %end;
+S_0000026a1e6804c0 .scope function.vec4.s32, "make_s" "make_s" 2 20, 2 20 0, S_0000026a1e61aa00;
+ .timescale -9 -12;
+; Variable make_s is vec4 return value of scope S_0000026a1e6804c0
+v0000026a1e6806f0_0 .var "v", 11 0;
+v0000026a1e6811e0_0 .var/i "value", 31 0;
+TD_immgen_tb.make_s ;
+    %load/vec4 v0000026a1e6811e0_0;
+    %pad/s 12;
+    %store/vec4 v0000026a1e6806f0_0, 0, 12;
+    %load/vec4 v0000026a1e6806f0_0;
+    %parti/s 7, 5, 4;
+    %concati/vec4 1, 0, 5;
+    %concati/vec4 2, 0, 5;
+    %concati/vec4 2, 0, 3;
+    %load/vec4 v0000026a1e6806f0_0;
+    %parti/s 5, 0, 2;
+    %concat/vec4; draw_concat_vec4
+    %concati/vec4 35, 0, 7;
+    %ret/vec4 0, 0, 32;  Assign to make_s (store_vec4_to_lval)
+    %end;
+    .scope S_0000026a1e61f750;
+T_5 ;
+    %wait E_0000026a1e61c7e0;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 7, 0, 2;
+    %dup/vec4;
+    %pushi/vec4 19, 0, 7;
+    %cmp/u;
+    %jmp/1 T_5.0, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 7;
+    %cmp/u;
+    %jmp/1 T_5.1, 6;
+    %dup/vec4;
+    %pushi/vec4 35, 0, 7;
+    %cmp/u;
+    %jmp/1 T_5.2, 6;
+    %dup/vec4;
+    %pushi/vec4 99, 0, 7;
+    %cmp/u;
+    %jmp/1 T_5.3, 6;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0000026a1e61f8e0_0, 0, 32;
+    %jmp T_5.5;
+T_5.0 ;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 1, 31, 6;
+    %replicate 20;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 12, 20, 6;
+    %concat/vec4; draw_concat_vec4
+    %store/vec4 v0000026a1e61f8e0_0, 0, 32;
+    %jmp T_5.5;
+T_5.1 ;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 1, 31, 6;
+    %replicate 20;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 12, 20, 6;
+    %concat/vec4; draw_concat_vec4
+    %store/vec4 v0000026a1e61f8e0_0, 0, 32;
+    %jmp T_5.5;
+T_5.2 ;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 1, 31, 6;
+    %replicate 20;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 7, 25, 6;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 5, 7, 4;
+    %concat/vec4; draw_concat_vec4
+    %store/vec4 v0000026a1e61f8e0_0, 0, 32;
+    %jmp T_5.5;
+T_5.3 ;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 1, 31, 6;
+    %replicate 19;
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 1, 31, 6;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 1, 7, 4;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 6, 25, 6;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0000026a1e61ab90_0;
+    %parti/s 4, 8, 5;
+    %concat/vec4; draw_concat_vec4
+    %concati/vec4 0, 0, 1;
+    %store/vec4 v0000026a1e61f8e0_0, 0, 32;
+    %jmp T_5.5;
+T_5.5 ;
+    %pop/vec4 1;
+    %jmp T_5;
+    .thread T_5, $push;
+    .scope S_0000026a1e61aa00;
+T_6 ;
+    %vpi_call 2 46 "$dumpfile", "immgen.vcd" {0 0 0};
+    %vpi_call 2 47 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000026a1e61aa00 {0 0 0};
+    %pushi/vec4 15, 0, 32;
+    %store/vec4 v0000026a1e6800b0_0, 0, 32;
+    %callf/vec4 TD_immgen_tb.make_i, S_0000026a1e62d670;
+    %store/vec4 v0000026a1e5daea0_0, 0, 32;
+    %pushi/vec4 15, 0, 32;
+    %store/vec4 v0000026a1e619430_0, 0, 32;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 18720, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1886352233, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953068645, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0000026a1e5daf40_0, 0, 192;
+    %fork TD_immgen_tb.check, S_0000026a1e61f5c0;
+    %join;
+    %pushi/vec4 4294967288, 0, 32;
+    %store/vec4 v0000026a1e6800b0_0, 0, 32;
+    %callf/vec4 TD_immgen_tb.make_i, S_0000026a1e62d670;
+    %store/vec4 v0000026a1e5daea0_0, 0, 32;
+    %pushi/vec4 4294967288, 0, 32;
+    %store/vec4 v0000026a1e619430_0, 0, 32;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 4792430, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1701273972, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1769366816, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1094992969, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0000026a1e5daf40_0, 0, 192;
+    %fork TD_immgen_tb.check, S_0000026a1e61f5c0;
+    %join;
+    %pushi/vec4 24, 0, 32;
+    %store/vec4 v0000026a1e680420_0, 0, 32;
+    %callf/vec4 TD_immgen_tb.make_lw, S_0000026a1e680150;
+    %store/vec4 v0000026a1e5daea0_0, 0, 32;
+    %pushi/vec4 24, 0, 32;
+    %store/vec4 v0000026a1e619430_0, 0, 32;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 73, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 544239475, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1769236854, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1696615511, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0000026a1e5daf40_0, 0, 192;
+    %fork TD_immgen_tb.check, S_0000026a1e61f5c0;
+    %join;
+    %pushi/vec4 20, 0, 32;
+    %store/vec4 v0000026a1e6811e0_0, 0, 32;
+    %callf/vec4 TD_immgen_tb.make_s, S_0000026a1e6804c0;
+    %store/vec4 v0000026a1e5daea0_0, 0, 32;
+    %pushi/vec4 20, 0, 32;
+    %store/vec4 v0000026a1e619430_0, 0, 32;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 21280, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1886352233, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953068645, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0000026a1e5daf40_0, 0, 192;
+    %fork TD_immgen_tb.check, S_0000026a1e61f5c0;
+    %join;
+    %pushi/vec4 4294967284, 0, 32;
+    %store/vec4 v0000026a1e6811e0_0, 0, 32;
+    %callf/vec4 TD_immgen_tb.make_s, S_0000026a1e6804c0;
+    %store/vec4 v0000026a1e5daea0_0, 0, 32;
+    %pushi/vec4 4294967284, 0, 32;
+    %store/vec4 v0000026a1e619430_0, 0, 32;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 21280, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852139361, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953068645, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0000026a1e5daf40_0, 0, 192;
+    %fork TD_immgen_tb.check, S_0000026a1e61f5c0;
+    %join;
+    %pushi/vec4 16, 0, 32;
+    %store/vec4 v0000026a1e62d5d0_0, 0, 32;
+    %callf/vec4 TD_immgen_tb.make_b, S_0000026a1e62d3a0;
+    %store/vec4 v0000026a1e5daea0_0, 0, 32;
+    %pushi/vec4 16, 0, 32;
+    %store/vec4 v0000026a1e619430_0, 0, 32;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 16928, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1886352233, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953068645, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0000026a1e5daf40_0, 0, 192;
+    %fork TD_immgen_tb.check, S_0000026a1e61f5c0;
+    %join;
+    %pushi/vec4 4294967280, 0, 32;
+    %store/vec4 v0000026a1e62d5d0_0, 0, 32;
+    %callf/vec4 TD_immgen_tb.make_b, S_0000026a1e62d3a0;
+    %store/vec4 v0000026a1e5daea0_0, 0, 32;
+    %pushi/vec4 4294967280, 0, 32;
+    %store/vec4 v0000026a1e619430_0, 0, 32;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 16928, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1852139361, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1953068645, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0000026a1e5daf40_0, 0, 192;
+    %fork TD_immgen_tb.check, S_0000026a1e61f5c0;
+    %join;
+    %pushi/vec4 51, 0, 32;
+    %store/vec4 v0000026a1e5daea0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0000026a1e619430_0, 0, 32;
+    %pushi/vec4 0, 0, 32; draw_string_vec4
+    %pushi/vec4 30062, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1937076336, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1869771877, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1679847280, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 1668244581, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0000026a1e5daf40_0, 0, 192;
+    %fork TD_immgen_tb.check, S_0000026a1e61f5c0;
+    %join;
+    %pushi/vec4 4294967280, 0, 32;
+    %store/vec4 v0000026a1e62d5d0_0, 0, 32;
+    %callf/vec4 TD_immgen_tb.make_b, S_0000026a1e62d3a0;
+    %store/vec4 v0000026a1e6807e0_0, 0, 32;
+    %delay 10000, 0;
+    %load/vec4 v0000026a1e680c40_0;
+    %parti/s 1, 0, 2;
+    %cmpi/ne 0, 0, 1;
+    %jmp/0xz  T_6.0, 6;
+    %vpi_call 2 57 "$display", "FAIL: B-type imm[0] is not zero" {0 0 0};
+    %jmp T_6.1;
+T_6.0 ;
+    %vpi_call 2 58 "$display", "PASS: B-type imm[0] is zero" {0 0 0};
+T_6.1 ;
+    %vpi_call 2 59 "$finish" {0 0 0};
+    %end;
+    .thread T_6;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "immgen_tb.v";
+    "immgen.v";

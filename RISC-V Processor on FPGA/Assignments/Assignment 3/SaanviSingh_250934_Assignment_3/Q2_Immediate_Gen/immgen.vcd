@@ -1,0 +1,69 @@
+$date
+	Fri Dec 18 23:50:58 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_immgen $end
+$var wire 32 ! imm [31:0] $end
+$var wire 2 " flag [1:0] $end
+$var reg 32 # instr [31:0] $end
+$scope module uut $end
+$var wire 32 $ instr [31:0] $end
+$var reg 2 % flag [1:0] $end
+$var reg 32 & imm [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b1 &
+b0 %
+b1xxxxxxxxxxxxx0010011 $
+b1xxxxxxxxxxxxx0010011 #
+b0 "
+b1 !
+$end
+#5
+b11111111111111111111111111111111 !
+b11111111111111111111111111111111 &
+b111111111111xxxxxxxxxxxxx0010011 #
+b111111111111xxxxxxxxxxxxx0010011 $
+#10
+b1 !
+b1 &
+b0xxxxxxxxxxxxx000010100011 #
+b0xxxxxxxxxxxxx000010100011 $
+#15
+b11111111111111111111111111111111 !
+b11111111111111111111111111111111 &
+b1111111xxxxxxxxxxxxx111110100011 #
+b1111111xxxxxxxxxxxxx111110100011 $
+#20
+b1 "
+b1 %
+b10 !
+b10 &
+b0xxxxxxxxxxxxx000101100011 #
+b0xxxxxxxxxxxxx000101100011 $
+#25
+b11111111111111111111111111111110 !
+b11111111111111111111111111111110 &
+b1 "
+b1 %
+b1111111xxxxxxxxxxxxx111111100011 #
+b1111111xxxxxxxxxxxxx111111100011 $
+#30
+b0 !
+b0 &
+b0 "
+b0 %
+bx0110011 #
+bx0110011 $
+#35
