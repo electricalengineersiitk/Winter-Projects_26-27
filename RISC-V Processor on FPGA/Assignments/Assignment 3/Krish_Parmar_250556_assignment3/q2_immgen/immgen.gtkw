@@ -1,0 +1,5 @@
+[*] GTKWave Analyzer
+[dumpfile] "immgen.vcd"
+@22
+immgen_tb.instr[31:0]
+immgen_tb.imm[31:0]
