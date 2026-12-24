@@ -1,0 +1,20 @@
+[*] GTKWave save file: open with  gtkwave regfile.gtkw
+[dumpfile] "regfile.vcd"
+[size] 1600 700
+@820
+regfile_tb.step[95:0]
+@28
+regfile_tb.clk
+regfile_tb.we
+@24
+regfile_tb.waddr[4:0]
+@22
+regfile_tb.wdata[31:0]
+@24
+regfile_tb.raddr1[4:0]
+@22
+regfile_tb.rdata1[31:0]
+@24
+regfile_tb.raddr2[4:0]
+@22
+regfile_tb.rdata2[31:0]
