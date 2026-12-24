@@ -1,0 +1,17 @@
+=== ALU Simulation Log ===
+[PASS] 10000 ns | ctrl=0000 | a=0x0000000a | b=0x00000005 | res=0x0000000f | zero=0
+[PASS] 20000 ns | ctrl=0001 | a=0x0000000a | b=0x00000005 | res=0x00000005 | zero=0
+[PASS] 30000 ns | ctrl=0010 | a=0xff00ff00 | b=0x0f0f0f0f | res=0x0f000f00 | zero=0
+[PASS] 40000 ns | ctrl=0011 | a=0xff00ff00 | b=0x0f0f0f0f | res=0xff0fff0f | zero=0
+[PASS] 50000 ns | ctrl=0100 | a=0xaaaaaaaa | b=0x55555555 | res=0xffffffff | zero=0
+[PASS] 60000 ns | ctrl=0101 | a=0x00000001 | b=0x00000004 | res=0x00000010 | zero=0
+[PASS] 70000 ns | ctrl=0110 | a=0x80000000 | b=0x00000004 | res=0x08000000 | zero=0
+[PASS] 80000 ns | ctrl=0111 | a=0x80000000 | b=0x00000004 | res=0xf8000000 | zero=0
+[PASS] 90000 ns | ctrl=0101 | a=0x00000001 | b=0x00000024 | res=0x00000010 | zero=0
+[PASS] 100000 ns | ctrl=0001 | a=0x0000002a | b=0x0000002a | res=0x00000000 | zero=1
+[PASS] 110000 ns | ctrl=1000 | a=0xffffffff | b=0x00000001 | res=0x00000001 | zero=0
+[PASS] 120000 ns | ctrl=1001 | a=0xffffffff | b=0x00000001 | res=0x00000000 | zero=1
+[PASS] 130000 ns | ctrl=1010 | a=0x12345678 | b=0x87654321 | res=0x00000000 | zero=1
+[PASS] 140000 ns | ctrl=1111 | a=0xffffffff | b=0xffffffff | res=0x00000000 | zero=1
+==========================
+PASS: All 14 test cases passed!
