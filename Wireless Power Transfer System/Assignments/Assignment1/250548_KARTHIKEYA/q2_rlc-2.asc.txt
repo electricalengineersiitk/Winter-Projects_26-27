@@ -1,0 +1,40 @@
+Version 4
+SHEET 1 1120 720
+WIRE 336 64 64 64
+WIRE 64 208 64 64
+WIRE 336 112 336 64
+WIRE 336 240 336 192
+WIRE 336 352 336 320
+WIRE 64 464 64 288
+WIRE 336 464 336 416
+WIRE 336 464 64 464
+FLAG 64 464 0
+FLAG 64 64 in
+SYMBOL voltage 64 192 R0
+WINDOW 123 24 124 Left 2
+WINDOW 39 0 0 Left 0
+SYMATTR InstName V1
+SYMATTR Value SINE(0 12 50k)
+SYMATTR Value2 AC 12
+SYMBOL res 320 96 R0
+SYMATTR InstName R1
+SYMATTR Value {R}
+SYMBOL ind 320 224 R0
+SYMATTR InstName L1
+SYMATTR Value 120u
+SYMATTR SpiceLine Rser=0
+SYMBOL cap 320 352 R0
+SYMATTR InstName C1
+SYMATTR Value 47n
+TEXT 24 8 Left 2 ;KORRA KARTHIKEYA - 250548 | Q2 Series RLC
+TEXT 520 64 Left 2 !.param R=8
+TEXT 520 96 Left 2 !.tran 0 1m 0 50n
+TEXT 520 128 Left 2 !.meas tran Pavg AVG (I(R1)*I(R1)*{R}) FROM 800u TO 1m
+TEXT 520 160 Left 2 !.meas tran tV WHEN V(in)=0 TD=805u RISE=1
+TEXT 520 192 Left 2 !.meas tran tI WHEN I(R1)=0 TD=805u RISE=1
+TEXT 520 224 Left 2 !.meas tran phase PARAM (tI-tV)*360*50k
+TEXT 520 272 Left 2 ;AC mode: comment out .tran and all .meas tran lines.
+TEXT 520 304 Left 2 ;.ac dec 200 10k 300k
+TEXT 520 336 Left 2 ;For Q2.4 replace .param R=8 with the following step:
+TEXT 520 368 Left 2 ;.step param R list 2 8 20
+TEXT 24 520 Left 2 ;Current reference: I(R1) flows down through R1.

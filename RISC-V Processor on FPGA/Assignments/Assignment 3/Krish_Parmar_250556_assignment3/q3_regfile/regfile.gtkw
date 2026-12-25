@@ -1,0 +1,11 @@
+[*] GTKWave Analyzer
+[dumpfile] "regfile.vcd"
+@22
+regfile_tb.clk
+regfile_tb.we
+regfile_tb.waddr[4:0]
+regfile_tb.wdata[31:0]
+regfile_tb.raddr1[4:0]
+regfile_tb.rdata1[31:0]
+regfile_tb.raddr2[4:0]
+regfile_tb.rdata2[31:0]

@@ -1,0 +1,10 @@
+[*]
+[dumpfile] "immgen.vcd"
+[timestart] 0
+[size] 1600 600
+*-12.000000 0
+@22
+immgen_tb.instr[31:0]
+immgen_tb.imm[31:0]
+@424
+immgen_tb.imm[31:0]
