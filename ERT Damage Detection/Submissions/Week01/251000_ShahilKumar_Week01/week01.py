@@ -1,38 +1,53 @@
-"""Provisional Week 01 implementation.
 
-IMPORTANT: The official starter was not supplied. The four mathematical
-implementations below work, but check names, argument order, defaults and
-return types against Assignments/Week01/week01.py before submission.
+"""Week 1 assignment: least squares on a two-layer composite bar.
+
+Fill in every function marked TODO. Do not change the function names or
+signatures: they are tested automatically on hidden cases.
+
+Copy this file to Submissions/Week01/<ID>_Week01/week01.py
+(your ID is your data file name, e.g. 250123_AryanSharma)
 """
 import numpy as np
 
 
-def forward_voltage(x, d, L, area, current, sigma1, sigma2, v0=0.0):
-    """Evaluate the two-layer voltage (V), including an optional offset."""
-    x = np.asarray(x, dtype=float)
-    J = current / area
-    return J * (np.maximum(d - x, 0.0) / sigma1
-                + (L - np.maximum(x, d)) / sigma2) + v0
+def design_matrix(x, d, L, J, offset=True):
+    """Return the least-squares design matrix for the two-layer bar.
 
-
-def design_matrix(x, d, L, area, current, offset=False):
-    """Columns multiply rho1, rho2, and (if requested) v0."""
+    Unknowns: rho1 = 1/sigma1, rho2 = 1/sigma2 and,
+    if offset=True, v0.
+    """
     x = np.asarray(x, dtype=float)
-    J = current / area
-    columns = [J * np.maximum(d - x, 0.0),
-               J * (L - np.maximum(x, d))]
+
+    c1 = J * np.maximum(d - x, 0)
+    c2 = J * (L - np.maximum(x, d))
+
     if offset:
-        columns.append(np.ones_like(x))
-    return np.column_stack(columns)
+        return np.column_stack((c1, c2, np.ones_like(x)))
+
+    return np.column_stack((c1, c2))
 
 
-def least_squares(A, b):
-    """Return the least-squares parameter vector, without an explicit inverse."""
+def solve_normal(A, b):
+    """Solve least squares using the normal equations."""
+    A = np.asarray(A, dtype=float)
+    b = np.asarray(b, dtype=float)
+
+    return np.linalg.solve(A.T @ A, A.T @ b)
+
+
+def solve_lstsq(A, b):
+    """Solve least squares using numpy.linalg.lstsq."""
     return np.linalg.lstsq(A, b, rcond=None)[0]
 
 
-def fit_bar(x, v, d, L, area, current, offset=False):
-    """Return (sigma1, sigma2, v0); v0 is zero for a two-parameter fit."""
-    M = design_matrix(x, d, L, area, current, offset=offset)
-    p = least_squares(M, np.asarray(v, dtype=float))
-    return float(1.0 / p[0]), float(1.0 / p[1]), float(p[2]) if offset else 0.0
+def fit_bar(x, v, d, L, current, area, offset=True):
+    """Estimate the layer conductivities from probe voltages."""
+    J = current / area
+    A = design_matrix(x, d, L, J, offset=offset)
+    theta = solve_lstsq(A, v)
+
+    return {
+        'sigma1': float(1.0 / theta[0]),
+        'sigma2': float(1.0 / theta[1]),
+        'v0': float(theta[2]) if offset else 0.0,
+    }
