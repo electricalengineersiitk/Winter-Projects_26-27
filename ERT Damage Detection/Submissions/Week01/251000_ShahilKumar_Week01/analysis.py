@@ -1,6 +1,6 @@
 """Reproduce the report, JSON and residual plots using the assigned NPZ.
 
-Run: python run_analysis.py [path/to/251000_ShahilKumar.npz]
+Run: python analysis.py [path/to/251000_ShahilKumar.npz]
 Requires numpy, matplotlib, scikit-learn.
 """
 import argparse
@@ -93,32 +93,3 @@ def main():
             estimates[i] = 1.0 / p_fake[0]
         spreads.append(float(np.std(estimates, ddof=1)))
     print('Part D: sample SDs (S/m) and ratio:', spreads, spreads[1]/spreads[0])
-
-    # These key names are inferred from the PDF. Reconcile them with the
-    # official answers_template.json before submitting.
-    answers = {
-        'sigma1': float(s3[0]), 'sigma2': float(s3[1]), 'v0': float(p3[2]),
-        'residual_rms_3param': rms(r3), 'E1': float(J / s3[0]),
-        'E2': float(J / s3[1]), 'sigma1_2param': float(s2[0]),
-        'sigma2_2param': float(s2[1]), 'residual_rms_2param': rms(r2),
-    }
-    (HERE / 'answers.json').write_text(json.dumps(answers, indent=2) + '\n')
-    figures = HERE / 'figures'
-    figures.mkdir(exist_ok=True)
-    # Identical vertical scales for direct comparison; an additional zoom
-    # reveals the noise-scale variation of the offset fit.
-    limit = float(np.ceil(max(np.abs(r2).max(), np.abs(r3).max()) * 1000 / 5) * 5 + 5)
-    residual_plot(x, r2, d, noise_std, 'Two-parameter fit (no voltage offset)',
-                  figures / 'residuals_2param.png', limit)
-    residual_plot(x, r3, d, noise_std, 'Three-parameter fit (with voltage offset)',
-                  figures / 'residuals_3param.png', limit)
-    residual_plot(x, r3, d, noise_std, 'Three-parameter residuals — zoomed',
-                  figures / 'residuals_3param_zoom.png', 15)
-    print(json.dumps(answers, indent=2))
-    print('sklearn coefficients:', lr.coef_, 'intercept:', lr.intercept_)
-    print('Residual extrema (mV):', r2.min()*1000, r2.max()*1000, r3.min()*1000, r3.max()*1000)
-    print('Predicted E2/E1:', s3[0]/s3[1])
-
-
-if __name__ == '__main__':
-    main()
