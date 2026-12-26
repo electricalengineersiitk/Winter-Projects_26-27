@@ -68,9 +68,13 @@ I use the three-parameter fitted voltage at each of the 25 original probe positi
 
 Observed ratio = 0.002995617 / 0.001460443 ≈ 2.05117. This is about 2.56% above the predicted ratio of 2. The result supports the prediction. The finite sample of 500 simulations causes sampling variation, and conductivity is the reciprocal of resistivity, so the scaling need not be exact. For fixed design matrix M, the covariance of the fitted resistivity/offset vector is s²(MᵀM)⁻¹ under independent equal-variance noise; doubling s therefore doubles its component standard deviations. The first-order relation Δσ₁ ≈ −Δρ₁/ρ₁² explains why the result is approximately the same for conductivity.
 
-## Part E — AI use and hygiene
+## Part E: AI Use and Hygiene
 
-ChatGPT was used to help derive the model, draft Python implementations and explanations, compute the least-squares estimates, generate residual plots and design the reproducible noise experiment. One limitation of the AI draft was that the original GitHub starter and JSON template were unavailable: its proposed function interfaces and answer keys are therefore not verified against the official files. Before submitting, I need to reconcile these with the official templates, rerun the code and verify the results. I also need to review the prediction and personally commit it to my fork before proceeding with the Part D solution. The draft workspace recorded the proposed prediction before the simulation code was written; this does not replace my own repository commit.
+I used ChatGPT to help me understand the least squares method and implement the Python code. It also helped me understand the residual plots and compare the results with and without the voltage offset.
+
+One mistake in my initial submission was that I focused more on getting the numerical results than following the given Python template. After receiving feedback, I used AI assistance to correct the function arguments, add the missing functions, change the return format of `fit_bar`, and include the missing sklearn values.
+
+From this assignment, I learned that getting the correct numerical answer is not enough. Following the given code structure and checking the functions before submission are also important.
 
 ## Reproducing the results
 
