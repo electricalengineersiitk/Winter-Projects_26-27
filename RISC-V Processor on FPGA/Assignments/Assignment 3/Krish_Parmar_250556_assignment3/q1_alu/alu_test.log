@@ -1,0 +1,23 @@
+VCD info: dumpfile alu.vcd opened for output.
+PASS ADD: result=0000002a zero=0
+PASS ADD overflow: result=00000000 zero=1
+PASS SUB: result=0000002a zero=0
+PASS SUB equal: result=00000000 zero=1
+PASS AND: result=00f000f0 zero=0
+PASS OR: result=ffffffff zero=0
+PASS XOR: result=5555aaaa zero=0
+PASS XOR equal: result=00000000 zero=1
+PASS SLL: result=00000010 zero=0
+PASS SLL low five: result=00000020 zero=0
+PASS SRL: result=08000000 zero=0
+PASS SRA negative: result=f8000000 zero=0
+PASS SRA -16: result=fffffffc zero=0
+PASS SRA positive: result=04000000 zero=0
+PASS SLT -1 < 1: result=00000001 zero=0
+PASS SLT 1 < -1: result=00000000 zero=1
+PASS SLTU -1 < 1: result=00000000 zero=1
+PASS SLTU 1 < -1: result=00000001 zero=0
+PASS Unsupported 10: result=00000000 zero=1
+PASS Unsupported 15: result=00000000 zero=1
+ALL ALU TESTS PASSED
+alu_tb.v:44: $finish called at 200000 (1ps)
