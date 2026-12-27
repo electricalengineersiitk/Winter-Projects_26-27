@@ -1,0 +1,152 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision - 9;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_011F9698 .scope module, "regfile_tb" "regfile_tb" 2 3;
+ .timescale -9 -9;
+v01456C30_0 .var "clk", 0 0;
+v01456D38_0 .var "raddr1", 4 0;
+v01457260_0 .var "raddr2", 4 0;
+v01456FF8_0 .net "rdata1", 31 0, L_01456E98; 1 drivers
+v01456DE8_0 .net "rdata2", 31 0, L_01457AB0; 1 drivers
+v01457050_0 .var "waddr", 4 0;
+v01456E40_0 .var "wdata", 31 0;
+v01457368_0 .var "we", 0 0;
+S_011F9F18 .scope module, "dut" "regfile" 2 8, 3 1, S_011F9698;
+ .timescale 0 0;
+v011F4098_0 .net *"_s0", 4 0, C4<00000>; 1 drivers
+v011F40F0_0 .net *"_s10", 4 0, C4<00000>; 1 drivers
+v011F4148_0 .net *"_s12", 0 0, L_01457158; 1 drivers
+v011F33C8_0 .net *"_s14", 31 0, C4<00000000000000000000000000000000>; 1 drivers
+v011F3420_0 .net *"_s16", 31 0, L_01456C88; 1 drivers
+v011F3478_0 .net *"_s2", 0 0, L_01457310; 1 drivers
+v011FAC58_0 .net *"_s4", 31 0, C4<00000000000000000000000000000000>; 1 drivers
+v011FACB0_0 .net *"_s6", 31 0, L_014570A8; 1 drivers
+v011FAD08_0 .net "clk", 0 0, v01456C30_0; 1 drivers
+v01456EF0_0 .var/i "i", 31 0;
+v01457100_0 .net "raddr1", 4 0, v01456D38_0; 1 drivers
+v014571B0_0 .net "raddr2", 4 0, v01457260_0; 1 drivers
+v01456FA0_0 .alias "rdata1", 31 0, v01456FF8_0;
+v01456CE0_0 .alias "rdata2", 31 0, v01456DE8_0;
+v01456F48 .array "regs", 31 0, 31 0;
+v01457208_0 .net "waddr", 4 0, v01457050_0; 1 drivers
+v01456D90_0 .net "wdata", 31 0, v01456E40_0; 1 drivers
+v014572B8_0 .net "we", 0 0, v01457368_0; 1 drivers
+E_01422B88 .event posedge, v011FAD08_0;
+L_01457310 .cmp/eq 5, v01456D38_0, C4<00000>;
+L_014570A8 .array/port v01456F48, v01456D38_0;
+L_01456E98 .functor MUXZ 32, L_014570A8, C4<00000000000000000000000000000000>, L_01457310, C4<>;
+L_01457158 .cmp/eq 5, v01457260_0, C4<00000>;
+L_01456C88 .array/port v01456F48, v01457260_0;
+L_01457AB0 .functor MUXZ 32, L_01456C88, C4<00000000000000000000000000000000>, L_01457158, C4<>;
+    .scope S_011F9F18;
+T_0 ;
+    %set/v v01456EF0_0, 0, 32;
+T_0.0 ;
+    %load/v 8, v01456EF0_0, 32;
+   %cmpi/s 8, 32, 32;
+    %jmp/0xz T_0.1, 5;
+    %ix/getv/s 3, v01456EF0_0;
+   %jmp/1 t_0, 4;
+   %ix/load 1, 0, 0;
+   %set/av v01456F48, 0, 32;
+t_0 ;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v01456EF0_0, 32;
+    %set/v v01456EF0_0, 8, 32;
+    %jmp T_0.0;
+T_0.1 ;
+    %end;
+    .thread T_0;
+    .scope S_011F9F18;
+T_1 ;
+    %wait E_01422B88;
+    %load/v 8, v014572B8_0, 1;
+    %load/v 9, v01457208_0, 5;
+    %cmpi/u 9, 0, 5;
+    %inv 4, 1;
+    %mov 9, 4, 1;
+    %and 8, 9, 1;
+    %jmp/0xz  T_1.0, 8;
+    %load/v 8, v01456D90_0, 32;
+    %ix/getv 3, v01457208_0;
+    %jmp/1 t_1, 4;
+    %ix/load 0, 32, 0; word width
+    %ix/load 1, 0, 0; part off
+    %assign/av v01456F48, 0, 8;
+t_1 ;
+T_1.0 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_011F9698;
+T_2 ;
+    %delay 5, 0;
+    %load/v 8, v01456C30_0, 1;
+    %inv 8, 1;
+    %set/v v01456C30_0, 8, 1;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_011F9698;
+T_3 ;
+    %vpi_call 2 14 "$dumpfile", "regfile.vcd";
+    %vpi_call 2 15 "$dumpvars", 1'sb0, S_011F9698;
+    %set/v v01456C30_0, 1, 1;
+    %delay 5, 0;
+    %set/v v01457368_0, 1, 1;
+    %movi 8, 1, 5;
+    %set/v v01457050_0, 8, 5;
+    %movi 8, 10, 32;
+    %set/v v01456E40_0, 8, 32;
+    %movi 8, 1, 5;
+    %set/v v01456D38_0, 8, 5;
+    %movi 8, 2, 5;
+    %set/v v01457260_0, 8, 5;
+    %delay 10, 0;
+    %set/v v01457368_0, 1, 1;
+    %movi 8, 2, 5;
+    %set/v v01457050_0, 8, 5;
+    %movi 8, 123, 32;
+    %set/v v01456E40_0, 8, 32;
+    %movi 8, 1, 5;
+    %set/v v01456D38_0, 8, 5;
+    %movi 8, 2, 5;
+    %set/v v01457260_0, 8, 5;
+    %delay 10, 0;
+    %set/v v01457368_0, 0, 1;
+    %movi 8, 1, 5;
+    %set/v v01457050_0, 8, 5;
+    %movi 8, 1234, 32;
+    %set/v v01456E40_0, 8, 32;
+    %movi 8, 1, 5;
+    %set/v v01456D38_0, 8, 5;
+    %movi 8, 2, 5;
+    %set/v v01457260_0, 8, 5;
+    %delay 10, 0;
+    %set/v v01457368_0, 1, 1;
+    %set/v v01457050_0, 0, 5;
+    %movi 8, 123, 32;
+    %set/v v01456E40_0, 8, 32;
+    %movi 8, 1, 5;
+    %set/v v01456D38_0, 8, 5;
+    %movi 8, 2, 5;
+    %set/v v01457260_0, 8, 5;
+    %delay 10, 0;
+    %set/v v01457368_0, 0, 1;
+    %set/v v01457050_0, 0, 5;
+    %movi 8, 123, 32;
+    %set/v v01456E40_0, 8, 32;
+    %set/v v01456D38_0, 0, 5;
+    %movi 8, 1, 5;
+    %set/v v01457260_0, 8, 5;
+    %delay 10, 0;
+    %vpi_call 2 33 "$finish";
+    %end;
+    .thread T_3;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "regfile_tb.v";
+    "regfile.v";
