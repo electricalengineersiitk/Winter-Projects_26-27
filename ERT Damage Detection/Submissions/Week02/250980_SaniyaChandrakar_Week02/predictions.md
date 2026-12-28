@@ -1,0 +1,1 @@
+I think the defects will be more accurate near the edges because defects near the boundary produces stronger voltagesignals.

@@ -1,0 +1,162 @@
+$date
+	Sat Dec 12 19:34:34 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_sub_3b $end
+$var wire 3 ! diff [2:0] $end
+$var reg 3 " a [2:0] $end
+$var reg 3 # b [2:0] $end
+$scope module uut $end
+$var wire 3 $ a [2:0] $end
+$var wire 3 % b [2:0] $end
+$var wire 3 & nb [2:0] $end
+$var wire 3 ' diff [2:0] $end
+$var wire 3 ( c [2:0] $end
+$scope module S0 $end
+$var wire 1 ) a $end
+$var wire 1 * b $end
+$var wire 1 + cin $end
+$var wire 1 , cout $end
+$var wire 1 - out $end
+$upscope $end
+$scope module S1 $end
+$var wire 1 . a $end
+$var wire 1 / b $end
+$var wire 1 0 cin $end
+$var wire 1 1 cout $end
+$var wire 1 2 out $end
+$upscope $end
+$scope module S2 $end
+$var wire 1 3 a $end
+$var wire 1 4 b $end
+$var wire 1 5 cin $end
+$var wire 1 6 cout $end
+$var wire 1 7 out $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+07
+16
+15
+14
+03
+12
+11
+10
+1/
+1.
+0-
+1,
+1+
+0*
+1)
+b111 (
+b10 '
+b110 &
+b1 %
+b11 $
+b1 #
+b11 "
+b10 !
+$end
+#10
+b10 !
+b10 '
+07
+04
+b10 &
+13
+b101 #
+b101 %
+b111 "
+b111 $
+#20
+15
+11
+10
+02
+1,
+b111 (
+16
+0-
+b0 !
+b0 '
+07
+1*
+0/
+14
+b101 &
+0)
+03
+b10 #
+b10 %
+b10 "
+b10 $
+#30
+16
+15
+b111 (
+11
+0-
+02
+b0 !
+b0 '
+07
+0*
+1/
+04
+b10 &
+1)
+0.
+13
+b101 #
+b101 %
+b101 "
+b101 $
+#40
+05
+01
+12
+b1 (
+06
+b110 !
+b110 '
+17
+0/
+14
+b100 &
+03
+b11 #
+b11 %
+b1 "
+b1 $
+#50
+02
+00
+0,
+1-
+b101 !
+b101 '
+17
+b0 (
+06
+04
+b0 &
+0)
+13
+b111 #
+b111 %
+b100 "
+b100 $
+#60

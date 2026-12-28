@@ -1,0 +1,123 @@
+$date
+	Mon Dec 21 04:35:45 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module regfile_tb $end
+$var wire 32 ! rdata2 [31:0] $end
+$var wire 32 " rdata1 [31:0] $end
+$var reg 1 # clk $end
+$var reg 5 $ raddr1 [4:0] $end
+$var reg 5 % raddr2 [4:0] $end
+$var reg 5 & waddr [4:0] $end
+$var reg 32 ' wdata [31:0] $end
+$var reg 1 ( we $end
+$scope module dut $end
+$var wire 1 # clk $end
+$var wire 5 ) raddr1 [4:0] $end
+$var wire 5 * raddr2 [4:0] $end
+$var wire 5 + waddr [4:0] $end
+$var wire 32 , wdata [31:0] $end
+$var wire 1 ( we $end
+$var wire 32 - rdata2 [31:0] $end
+$var wire 32 . rdata1 [31:0] $end
+$var integer 32 / i [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b100000 /
+b0 .
+b0 -
+b0 ,
+b0 +
+b0 *
+b0 )
+0(
+b0 '
+b0 &
+b0 %
+b0 $
+0#
+b0 "
+b0 !
+$end
+#5000
+1#
+#10000
+0#
+#12000
+b10001001000100011001101000100 '
+b10001001000100011001101000100 ,
+b11 &
+b11 +
+1(
+#15000
+1#
+#20000
+0#
+#22000
+b1010101011001100111011110001000 '
+b1010101011001100111011110001000 ,
+b111 &
+b111 +
+#25000
+1#
+#30000
+0#
+#32000
+b1010101011001100111011110001000 !
+b1010101011001100111011110001000 -
+b10001001000100011001101000100 "
+b10001001000100011001101000100 .
+b111 %
+b111 *
+b11 $
+b11 )
+0(
+#35000
+b10011001100110011001100110011001 '
+b10011001100110011001100110011001 ,
+b11 &
+b11 +
+1#
+#40000
+0#
+#45000
+b10001001000100011001101000100 !
+b10001001000100011001101000100 -
+b1010101011001100111011110001000 "
+b1010101011001100111011110001000 .
+1#
+b11 %
+b11 *
+b111 $
+b111 )
+#47000
+b0 "
+b0 .
+b0 $
+b0 )
+b11111111111111111111111111111111 '
+b11111111111111111111111111111111 ,
+b0 &
+b0 +
+1(
+#50000
+0#
+#55000
+1#
+#57000
+0(
+#60000
+0#
+#65000
+1#

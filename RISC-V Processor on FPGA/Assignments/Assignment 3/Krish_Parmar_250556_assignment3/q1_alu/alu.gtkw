@@ -1,0 +1,8 @@
+[*] GTKWave Analyzer
+[dumpfile] "alu.vcd"
+@22
+alu_tb.alu_ctrl[3:0]
+alu_tb.a[31:0]
+alu_tb.b[31:0]
+alu_tb.result[31:0]
+alu_tb.zero

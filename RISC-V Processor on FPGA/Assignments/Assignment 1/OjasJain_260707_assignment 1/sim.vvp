@@ -1,0 +1,147 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_0120A520 .scope module, "tb_sub3" "tb_sub3" 2 1;
+ .timescale 0 0;
+v0146D538_0 .var/s "a3", 2 0;
+v0146CC48_0 .var/s "b3", 2 0;
+v0146D5E8_0 .net "overflow_flag", 0 0, L_0146E6E8; 1 drivers
+RS_014442DC .resolv tri, L_0146D118, L_0146D3D8, L_0146CCA0, C4<zzz>;
+v0146CF60_0 .net8/s "sub3", 2 0, RS_014442DC; 3 drivers
+S_01209B90 .scope module, "test" "subtract" 2 6, 3 35, S_0120A520;
+ .timescale 0 0;
+v0146D068_0 .net/s "a", 2 0, v0146D538_0; 1 drivers
+v0146D6F0_0 .net/s "b", 2 0, v0146CC48_0; 1 drivers
+v0146CEB0_0 .alias "carry_overflow", 0 0, v0146D5E8_0;
+v0146D380_0 .net "inverted_b", 2 0, L_012055C0; 1 drivers
+v0146D278_0 .alias/s "sub", 2 0, v0146CF60_0;
+S_012096C8 .scope module, "inv_b" "invert" 3 46, 3 28, S_01209B90;
+ .timescale 0 0;
+L_012055C0 .functor NOT 3, v0146CC48_0, C4<000>, C4<000>, C4<000>;
+v0146CDA8_0 .alias "a", 2 0, v0146D6F0_0;
+v0146CE58_0 .alias "inverted", 2 0, v0146D380_0;
+S_012098E8 .scope module, "sub_2s_compliment" "add_3b" 3 47, 3 12, S_01209B90;
+ .timescale 0 0;
+L_0146E6E8 .functor XOR 1, L_0146E608, L_0146D328, C4<0>, C4<0>;
+v0146D850_0 .net *"_s27", 0 0, L_0146D328; 1 drivers
+v0146D8A8_0 .alias "a", 2 0, v0146D068_0;
+v0146D900_0 .alias "b", 2 0, v0146D380_0;
+v0146D958_0 .net "carry_out", 0 0, L_0146E608; 1 drivers
+v0146D9B0_0 .alias "carry_overflow", 0 0, v0146D5E8_0;
+v0146D698_0 .net "cin", 0 0, C4<1>; 1 drivers
+RS_014442C4 .resolv tri, L_0146CFB8, L_0146D640, C4<zz>, C4<zz>;
+v0146CF08_0 .net8 "internal_c", 1 0, RS_014442C4; 2 drivers
+v0146CE00_0 .alias "sum", 2 0, v0146CF60_0;
+L_0146D0C0 .part v0146D538_0, 0, 1;
+L_0146D590 .part L_012055C0, 0, 1;
+L_0146D118 .part/pv L_01205630, 0, 1, 3;
+L_0146CFB8 .part/pv L_0146DD60, 0, 1, 2;
+L_0146D010 .part v0146D538_0, 1, 1;
+L_0146D170 .part L_012055C0, 1, 1;
+L_0146D1C8 .part RS_014442C4, 0, 1;
+L_0146D3D8 .part/pv L_0146DF20, 1, 1, 3;
+L_0146D640 .part/pv L_0146E1A8, 1, 1, 2;
+L_0146D220 .part v0146D538_0, 2, 1;
+L_0146D488 .part L_012055C0, 2, 1;
+L_0146D2D0 .part RS_014442C4, 1, 1;
+L_0146CCA0 .part/pv L_0146E448, 2, 1, 3;
+L_0146D328 .part RS_014442C4, 1, 1;
+S_012095B8 .scope module, "b1" "full_addr_1b" 3 22, 3 1, S_012098E8;
+ .timescale 0 0;
+L_012055F8 .functor XOR 1, L_0146D0C0, L_0146D590, C4<0>, C4<0>;
+L_01205630 .functor XOR 1, L_012055F8, C4<1>, C4<0>, C4<0>;
+L_0146DC48 .functor AND 1, L_0146D0C0, L_0146D590, C4<1>, C4<1>;
+L_0146DE08 .functor XOR 1, L_0146D0C0, L_0146D590, C4<0>, C4<0>;
+L_0146DEB0 .functor AND 1, C4<1>, L_0146DE08, C4<1>, C4<1>;
+L_0146DD60 .functor OR 1, L_0146DC48, L_0146DEB0, C4<0>, C4<0>;
+v0146DA60_0 .net *"_s0", 0 0, L_012055F8; 1 drivers
+v0146DAB8_0 .net *"_s4", 0 0, L_0146DC48; 1 drivers
+v0146DBC0_0 .net *"_s6", 0 0, L_0146DE08; 1 drivers
+v0146DB68_0 .net *"_s8", 0 0, L_0146DEB0; 1 drivers
+v0146D748_0 .net "a", 0 0, L_0146D0C0; 1 drivers
+v0146D7A0_0 .net "b", 0 0, L_0146D590; 1 drivers
+v0146DA08_0 .alias "cin", 0 0, v0146D698_0;
+v0146DB10_0 .net "cout", 0 0, L_0146DD60; 1 drivers
+v0146D7F8_0 .net "out", 0 0, L_01205630; 1 drivers
+S_01209530 .scope module, "b2" "full_addr_1b" 3 23, 3 1, S_012098E8;
+ .timescale 0 0;
+L_0146DEE8 .functor XOR 1, L_0146D010, L_0146D170, C4<0>, C4<0>;
+L_0146DF20 .functor XOR 1, L_0146DEE8, L_0146D1C8, C4<0>, C4<0>;
+L_0146DFC8 .functor AND 1, L_0146D010, L_0146D170, C4<1>, C4<1>;
+L_0146DCF0 .functor XOR 1, L_0146D010, L_0146D170, C4<0>, C4<0>;
+L_0146E138 .functor AND 1, L_0146D1C8, L_0146DCF0, C4<1>, C4<1>;
+L_0146E1A8 .functor OR 1, L_0146DFC8, L_0146E138, C4<0>, C4<0>;
+v014342E0_0 .net *"_s0", 0 0, L_0146DEE8; 1 drivers
+v01434808_0 .net *"_s4", 0 0, L_0146DFC8; 1 drivers
+v014341D8_0 .net *"_s6", 0 0, L_0146DCF0; 1 drivers
+v014345A0_0 .net *"_s8", 0 0, L_0146E138; 1 drivers
+v014346A8_0 .net "a", 0 0, L_0146D010; 1 drivers
+v01434128_0 .net "b", 0 0, L_0146D170; 1 drivers
+v01434700_0 .net "cin", 0 0, L_0146D1C8; 1 drivers
+v014347B0_0 .net "cout", 0 0, L_0146E1A8; 1 drivers
+v01434860_0 .net "out", 0 0, L_0146DF20; 1 drivers
+S_01209970 .scope module, "b3" "full_addr_1b" 3 24, 3 1, S_012098E8;
+ .timescale 0 0;
+L_0146E560 .functor XOR 1, L_0146D220, L_0146D488, C4<0>, C4<0>;
+L_0146E448 .functor XOR 1, L_0146E560, L_0146D2D0, C4<0>, C4<0>;
+L_0146E170 .functor AND 1, L_0146D220, L_0146D488, C4<1>, C4<1>;
+L_0146E288 .functor XOR 1, L_0146D220, L_0146D488, C4<0>, C4<0>;
+L_0146E2C0 .functor AND 1, L_0146D2D0, L_0146E288, C4<1>, C4<1>;
+L_0146E608 .functor OR 1, L_0146E170, L_0146E2C0, C4<0>, C4<0>;
+v01434758_0 .net *"_s0", 0 0, L_0146E560; 1 drivers
+v014345F8_0 .net *"_s4", 0 0, L_0146E170; 1 drivers
+v01434390_0 .net *"_s6", 0 0, L_0146E288; 1 drivers
+v014344F0_0 .net *"_s8", 0 0, L_0146E2C0; 1 drivers
+v01434338_0 .net "a", 0 0, L_0146D220; 1 drivers
+v01434230_0 .net "b", 0 0, L_0146D488; 1 drivers
+v01434440_0 .net "cin", 0 0, L_0146D2D0; 1 drivers
+v01434498_0 .alias "cout", 0 0, v0146D958_0;
+v01434548_0 .net "out", 0 0, L_0146E448; 1 drivers
+    .scope S_0120A520;
+T_0 ;
+    %vpi_call 2 8 "$dumpfile", "sub_tb.vcd";
+    %vpi_call 2 9 "$dumpvars", 1'sb0, S_0120A520;
+    %movi 8, 3, 3;
+    %set/v v0146D538_0, 8, 3;
+    %movi 8, 2, 3;
+    %set/v v0146CC48_0, 8, 3;
+    %delay 5, 0;
+    %movi 8, 2, 3;
+    %set/v v0146D538_0, 8, 3;
+    %movi 8, 3, 3;
+    %set/v v0146CC48_0, 8, 3;
+    %delay 5, 0;
+    %set/v v0146D538_0, 1, 3;
+    %set/v v0146CC48_0, 1, 3;
+    %delay 5, 0;
+    %movi 8, 5, 3;
+    %set/v v0146D538_0, 8, 3;
+    %movi 11, 1, 3;
+    %set/v v0146CC48_0, 11, 3;
+    %delay 5, 0;
+    %movi 8, 2, 3;
+    %set/v v0146D538_0, 8, 3;
+    %set/v v0146CC48_0, 1, 3;
+    %delay 5, 0;
+    %movi 8, 6, 3;
+    %set/v v0146D538_0, 8, 3;
+    %movi 11, 3, 3;
+    %set/v v0146CC48_0, 11, 3;
+    %delay 5, 0;
+    %movi 8, 2, 3;
+    %set/v v0146D538_0, 8, 3;
+    %movi 8, 4, 3;
+    %set/v v0146CC48_0, 8, 3;
+    %delay 5, 0;
+    %vpi_call 2 33 "$finish";
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "sub_tb.v";
+    "sub.v";

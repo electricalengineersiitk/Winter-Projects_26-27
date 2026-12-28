@@ -1,0 +1,67 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000002a2aac76110 .scope module, "subtractor_tb" "subtractor_tb" 2 3;
+ .timescale -9 -12;
+v000002a2aac52900_0 .var/s "A", 2 0;
+v000002a2aac529a0_0 .var/s "B", 2 0;
+v000002a2aac52a40_0 .net/s "D", 3 0, L_000002a2aaccde40;  1 drivers
+S_000002a2aac75b00 .scope module, "uut" "subtractor" 2 11, 3 1 0, S_000002a2aac76110;
+ .timescale 0 0;
+    .port_info 0 /INPUT 3 "A";
+    .port_info 1 /INPUT 3 "B";
+    .port_info 2 /OUTPUT 4 "D";
+L_000002a2aac75100 .functor NOT 4, L_000002a2aacce2a0, C4<0000>, C4<0000>, C4<0000>;
+v000002a2aac52ef0_0 .net/s "A", 2 0, v000002a2aac52900_0;  1 drivers
+v000002a2aabcab70_0 .net/s "A_ext", 3 0, L_000002a2aacce5c0;  1 drivers
+v000002a2aac75c90_0 .net/s "B", 2 0, v000002a2aac529a0_0;  1 drivers
+v000002a2aac75d30_0 .net/s "B_ext", 3 0, L_000002a2aacce2a0;  1 drivers
+v000002a2aac845d0_0 .net/s "D", 3 0, L_000002a2aaccde40;  alias, 1 drivers
+v000002a2aac84670_0 .net *"_ivl_1", 0 0, L_000002a2aaccda80;  1 drivers
+v000002a2aac84710_0 .net *"_ivl_10", 3 0, L_000002a2aaccdb20;  1 drivers
+L_000002a2aaccf078 .functor BUFT 1, C4<0001>, C4<0>, C4<0>, C4<0>;
+v000002a2aac52720_0 .net/2u *"_ivl_12", 3 0, L_000002a2aaccf078;  1 drivers
+v000002a2aac527c0_0 .net *"_ivl_5", 0 0, L_000002a2aaccdda0;  1 drivers
+v000002a2aac52860_0 .net *"_ivl_8", 3 0, L_000002a2aac75100;  1 drivers
+L_000002a2aaccda80 .part v000002a2aac52900_0, 2, 1;
+L_000002a2aacce5c0 .concat [ 3 1 0 0], v000002a2aac52900_0, L_000002a2aaccda80;
+L_000002a2aaccdda0 .part v000002a2aac529a0_0, 2, 1;
+L_000002a2aacce2a0 .concat [ 3 1 0 0], v000002a2aac529a0_0, L_000002a2aaccdda0;
+L_000002a2aaccdb20 .arith/sum 4, L_000002a2aacce5c0, L_000002a2aac75100;
+L_000002a2aaccde40 .arith/sum 4, L_000002a2aaccdb20, L_000002a2aaccf078;
+    .scope S_000002a2aac76110;
+T_0 ;
+    %vpi_call 2 20 "$dumpfile", "subtractor.vcd" {0 0 0};
+    %vpi_call 2 21 "$dumpvars", 32'sb00000000000000000000000000000000, S_000002a2aac76110 {0 0 0};
+    %vpi_call 2 24 "$display", "Time\011A\011B\011D" {0 0 0};
+    %vpi_call 2 25 "$monitor", "%0t\011%0d\011%0d\011%0d", $time, v000002a2aac52900_0, v000002a2aac529a0_0, v000002a2aac52a40_0 {0 0 0};
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v000002a2aac52900_0, 0, 3;
+    %pushi/vec4 6, 0, 3;
+    %store/vec4 v000002a2aac529a0_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v000002a2aac52900_0, 0, 3;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v000002a2aac529a0_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 5, 0, 3;
+    %store/vec4 v000002a2aac52900_0, 0, 3;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v000002a2aac529a0_0, 0, 3;
+    %delay 10000, 0;
+    %vpi_call 2 43 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "subtractor_tb.v";
+    "subtractor.v";

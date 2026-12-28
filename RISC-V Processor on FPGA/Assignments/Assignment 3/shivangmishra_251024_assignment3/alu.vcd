@@ -1,0 +1,147 @@
+$date
+	Sun Dec 20 14:00:11 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module alu_tb $end
+$var wire 1 ! zero $end
+$var wire 32 " result [31:0] $end
+$var reg 32 # a [31:0] $end
+$var reg 4 $ alu_ctrl [3:0] $end
+$var reg 32 % b [31:0] $end
+$scope module uut $end
+$var wire 32 & a [31:0] $end
+$var wire 4 ' alu_ctrl [3:0] $end
+$var wire 32 ( b [31:0] $end
+$var wire 1 ! zero $end
+$var reg 32 ) result [31:0] $end
+$upscope $end
+$scope task check $end
+$var reg 4 * ctrl [3:0] $end
+$var reg 32 + expected [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b10010 +
+b0 *
+b10010 )
+b11 (
+b0 '
+b1111 &
+b11 %
+b0 $
+b1111 #
+b10010 "
+0!
+$end
+#10000
+b1100 "
+b1100 )
+b1 $
+b1 '
+b1100 +
+b1 *
+#20000
+b11 "
+b11 )
+b10 $
+b10 '
+b11 +
+b10 *
+#30000
+b1111 "
+b1111 )
+b11 $
+b11 '
+b1111 +
+b11 *
+#40000
+b1100 "
+b1100 )
+b100 $
+b100 '
+b1100 +
+b100 *
+#50000
+b1111000 "
+b1111000 )
+b101 $
+b101 '
+b1111000 +
+b101 *
+#60000
+b1 "
+b1 )
+b110 $
+b110 '
+b1 +
+b110 *
+#70000
+b111 $
+b111 '
+b111 *
+#80000
+1!
+b0 "
+b0 )
+b1000 $
+b1000 '
+b0 +
+b1000 *
+#90000
+b1001 $
+b1001 '
+b1001 *
+#100000
+b1 $
+b1 '
+b1 *
+b11001 %
+b11001 (
+b11001 #
+b11001 &
+#110000
+0!
+b11111111111111111111111111111100 "
+b11111111111111111111111111111100 )
+b111 $
+b111 '
+b11111111111111111111111111111100 +
+b111 *
+b10 %
+b10 (
+b11111111111111111111111111110000 #
+b11111111111111111111111111110000 &
+#120000
+b1 "
+b1 )
+b1000 $
+b1000 '
+b1 +
+b1000 *
+b1 %
+b1 (
+b11111111111111111111111111111111 #
+b11111111111111111111111111111111 &
+#130000
+1!
+b0 "
+b0 )
+b1001 $
+b1001 '
+b0 +
+b1001 *
+#140000
+b1010 $
+b1010 '
+b1010 *
+#150000
