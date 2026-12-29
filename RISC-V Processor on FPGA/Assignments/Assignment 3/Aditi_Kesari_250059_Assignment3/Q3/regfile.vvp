@@ -1,0 +1,232 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x55bb2c54c3f0 .scope module, "regfile_tb" "regfile_tb" 2 3;
+ .timescale -9 -12;
+v0x55bb2c572c40_0 .var "clk", 0 0;
+v0x55bb2c572d00_0 .var "raddr1", 4 0;
+v0x55bb2c572da0_0 .var "raddr2", 4 0;
+v0x55bb2c572e40_0 .net "rdata1", 31 0, L_0x55bb2c583630;  1 drivers
+v0x55bb2c572ee0_0 .net "rdata2", 31 0, L_0x55bb2c583bf0;  1 drivers
+v0x55bb2c572fd0_0 .var "waddr", 4 0;
+v0x55bb2c5730a0_0 .var "wdata", 31 0;
+v0x55bb2c573170_0 .var "we", 0 0;
+E_0x55bb2c549620 .event negedge, v0x55bb2c5722e0_0;
+S_0x55bb2c54c580 .scope module, "dut" "regfile" 2 10, 3 1 0, S_0x55bb2c54c3f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "we";
+    .port_info 2 /INPUT 5 "raddr1";
+    .port_info 3 /INPUT 5 "raddr2";
+    .port_info 4 /INPUT 5 "waddr";
+    .port_info 5 /INPUT 32 "wdata";
+    .port_info 6 /OUTPUT 32 "rdata1";
+    .port_info 7 /OUTPUT 32 "rdata2";
+L_0x7f7999786018 .functor BUFT 1, C4<00000>, C4<0>, C4<0>, C4<0>;
+v0x55bb2c540130_0 .net/2u *"_ivl_0", 4 0, L_0x7f7999786018;  1 drivers
+L_0x7f79997860a8 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v0x55bb2c540310_0 .net *"_ivl_11", 1 0, L_0x7f79997860a8;  1 drivers
+L_0x7f79997860f0 .functor BUFT 1, C4<00000>, C4<0>, C4<0>, C4<0>;
+v0x55bb2c541290_0 .net/2u *"_ivl_14", 4 0, L_0x7f79997860f0;  1 drivers
+v0x55bb2c541f70_0 .net *"_ivl_16", 0 0, L_0x55bb2c583840;  1 drivers
+L_0x7f7999786138 .functor BUFT 1, C4<00000000000000000000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x55bb2c5422a0_0 .net/2u *"_ivl_18", 31 0, L_0x7f7999786138;  1 drivers
+v0x55bb2c542990_0 .net *"_ivl_2", 0 0, L_0x55bb2c573270;  1 drivers
+v0x55bb2c543670_0 .net *"_ivl_20", 31 0, L_0x55bb2c5839d0;  1 drivers
+v0x55bb2c571e80_0 .net *"_ivl_22", 6 0, L_0x55bb2c583ab0;  1 drivers
+L_0x7f7999786180 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v0x55bb2c571f60_0 .net *"_ivl_25", 1 0, L_0x7f7999786180;  1 drivers
+L_0x7f7999786060 .functor BUFT 1, C4<00000000000000000000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x55bb2c572040_0 .net/2u *"_ivl_4", 31 0, L_0x7f7999786060;  1 drivers
+v0x55bb2c572120_0 .net *"_ivl_6", 31 0, L_0x55bb2c5833f0;  1 drivers
+v0x55bb2c572200_0 .net *"_ivl_8", 6 0, L_0x55bb2c5834f0;  1 drivers
+v0x55bb2c5722e0_0 .net "clk", 0 0, v0x55bb2c572c40_0;  1 drivers
+v0x55bb2c5723a0_0 .var/i "i", 31 0;
+v0x55bb2c572480_0 .net "raddr1", 4 0, v0x55bb2c572d00_0;  1 drivers
+v0x55bb2c572560_0 .net "raddr2", 4 0, v0x55bb2c572da0_0;  1 drivers
+v0x55bb2c572640_0 .net "rdata1", 31 0, L_0x55bb2c583630;  alias, 1 drivers
+v0x55bb2c572720_0 .net "rdata2", 31 0, L_0x55bb2c583bf0;  alias, 1 drivers
+v0x55bb2c572800 .array "regs", 31 0, 31 0;
+v0x55bb2c5728c0_0 .net "waddr", 4 0, v0x55bb2c572fd0_0;  1 drivers
+v0x55bb2c5729a0_0 .net "wdata", 31 0, v0x55bb2c5730a0_0;  1 drivers
+v0x55bb2c572a80_0 .net "we", 0 0, v0x55bb2c573170_0;  1 drivers
+E_0x55bb2c549a60 .event posedge, v0x55bb2c5722e0_0;
+L_0x55bb2c573270 .cmp/eq 5, v0x55bb2c572d00_0, L_0x7f7999786018;
+L_0x55bb2c5833f0 .array/port v0x55bb2c572800, L_0x55bb2c5834f0;
+L_0x55bb2c5834f0 .concat [ 5 2 0 0], v0x55bb2c572d00_0, L_0x7f79997860a8;
+L_0x55bb2c583630 .functor MUXZ 32, L_0x55bb2c5833f0, L_0x7f7999786060, L_0x55bb2c573270, C4<>;
+L_0x55bb2c583840 .cmp/eq 5, v0x55bb2c572da0_0, L_0x7f79997860f0;
+L_0x55bb2c5839d0 .array/port v0x55bb2c572800, L_0x55bb2c583ab0;
+L_0x55bb2c583ab0 .concat [ 5 2 0 0], v0x55bb2c572da0_0, L_0x7f7999786180;
+L_0x55bb2c583bf0 .functor MUXZ 32, L_0x55bb2c5839d0, L_0x7f7999786138, L_0x55bb2c583840, C4<>;
+    .scope S_0x55bb2c54c580;
+T_0 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55bb2c5723a0_0, 0, 32;
+T_0.0 ;
+    %load/vec4 v0x55bb2c5723a0_0;
+    %cmpi/s 32, 0, 32;
+    %jmp/0xz T_0.1, 5;
+    %pushi/vec4 0, 0, 32;
+    %ix/getv/s 4, v0x55bb2c5723a0_0;
+    %store/vec4a v0x55bb2c572800, 4, 0;
+    %load/vec4 v0x55bb2c5723a0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x55bb2c5723a0_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ;
+    %end;
+    .thread T_0;
+    .scope S_0x55bb2c54c580;
+T_1 ;
+    %wait E_0x55bb2c549a60;
+    %load/vec4 v0x55bb2c572a80_0;
+    %flag_set/vec4 9;
+    %flag_get/vec4 9;
+    %jmp/0 T_1.2, 9;
+    %load/vec4 v0x55bb2c5728c0_0;
+    %pushi/vec4 0, 0, 5;
+    %cmp/ne;
+    %flag_get/vec4 4;
+    %and;
+T_1.2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.0, 8;
+    %load/vec4 v0x55bb2c5729a0_0;
+    %load/vec4 v0x55bb2c5728c0_0;
+    %pad/u 7;
+    %ix/vec4 3;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v0x55bb2c572800, 0, 4;
+T_1.0 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_0x55bb2c54c3f0;
+T_2 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55bb2c572c40_0, 0, 1;
+    %end;
+    .thread T_2;
+    .scope S_0x55bb2c54c3f0;
+T_3 ;
+    %delay 5000, 0;
+    %load/vec4 v0x55bb2c572c40_0;
+    %inv;
+    %store/vec4 v0x55bb2c572c40_0, 0, 1;
+    %jmp T_3;
+    .thread T_3;
+    .scope S_0x55bb2c54c3f0;
+T_4 ;
+    %vpi_call 2 19 "$dumpfile", "regfile.vcd" {0 0 0};
+    %vpi_call 2 20 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x55bb2c54c3f0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x55bb2c572fd0_0, 0, 5;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x55bb2c5730a0_0, 0, 32;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x55bb2c572d00_0, 0, 5;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x55bb2c572da0_0, 0, 5;
+    %pushi/vec4 3, 0, 5;
+    %store/vec4 v0x55bb2c572d00_0, 0, 5;
+    %pushi/vec4 7, 0, 5;
+    %store/vec4 v0x55bb2c572da0_0, 0, 5;
+    %delay 1000, 0;
+    %vpi_call 2 27 "$display", "t=%0t Initial: rdata1(x3)=%d rdata2(x7)=%d", $time, v0x55bb2c572e40_0, v0x55bb2c572ee0_0 {0 0 0};
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 5, 0, 5;
+    %store/vec4 v0x55bb2c572fd0_0, 0, 5;
+    %pushi/vec4 42, 0, 32;
+    %store/vec4 v0x55bb2c5730a0_0, 0, 32;
+    %wait E_0x55bb2c549a60;
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 5, 0, 5;
+    %store/vec4 v0x55bb2c572d00_0, 0, 5;
+    %delay 1000, 0;
+    %vpi_call 2 39 "$display", "t=%0t After write: rdata1(x5)=%d (expected 42)", $time, v0x55bb2c572e40_0 {0 0 0};
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 10, 0, 5;
+    %store/vec4 v0x55bb2c572fd0_0, 0, 5;
+    %pushi/vec4 123, 0, 32;
+    %store/vec4 v0x55bb2c5730a0_0, 0, 32;
+    %wait E_0x55bb2c549a60;
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 5, 0, 5;
+    %store/vec4 v0x55bb2c572d00_0, 0, 5;
+    %pushi/vec4 10, 0, 5;
+    %store/vec4 v0x55bb2c572da0_0, 0, 5;
+    %delay 1000, 0;
+    %vpi_call 2 49 "$display", "t=%0t Dual read: rdata1(x5)=%d (expected 42), rdata2(x10)=%d (expected 123)", $time, v0x55bb2c572e40_0, v0x55bb2c572ee0_0 {0 0 0};
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 5, 0, 5;
+    %store/vec4 v0x55bb2c572fd0_0, 0, 5;
+    %pushi/vec4 999, 0, 32;
+    %store/vec4 v0x55bb2c5730a0_0, 0, 32;
+    %wait E_0x55bb2c549a60;
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 5, 0, 5;
+    %store/vec4 v0x55bb2c572d00_0, 0, 5;
+    %delay 1000, 0;
+    %vpi_call 2 59 "$display", "t=%0t we=0 write attempt: rdata1(x5)=%d (expected still 42)", $time, v0x55bb2c572e40_0 {0 0 0};
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 8, 0, 5;
+    %store/vec4 v0x55bb2c572fd0_0, 0, 5;
+    %pushi/vec4 11, 0, 32;
+    %store/vec4 v0x55bb2c5730a0_0, 0, 32;
+    %wait E_0x55bb2c549a60;
+    %delay 1000, 0;
+    %pushi/vec4 999, 0, 32;
+    %store/vec4 v0x55bb2c5730a0_0, 0, 32;
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 8, 0, 5;
+    %store/vec4 v0x55bb2c572d00_0, 0, 5;
+    %delay 1000, 0;
+    %vpi_call 2 70 "$display", "t=%0t Edge-only write: rdata1(x8)=%d (expected 11, not 999)", $time, v0x55bb2c572e40_0 {0 0 0};
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x55bb2c572fd0_0, 0, 5;
+    %pushi/vec4 4294967295, 0, 32;
+    %store/vec4 v0x55bb2c5730a0_0, 0, 32;
+    %wait E_0x55bb2c549a60;
+    %wait E_0x55bb2c549620;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x55bb2c573170_0, 0, 1;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x55bb2c572d00_0, 0, 5;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x55bb2c572da0_0, 0, 5;
+    %delay 1000, 0;
+    %vpi_call 2 80 "$display", "t=%0t Write to x0 attempted: rdata1(x0)=%d rdata2(x0)=%d (expected 0, 0)", $time, v0x55bb2c572e40_0, v0x55bb2c572ee0_0 {0 0 0};
+    %vpi_call 2 83 "$finish" {0 0 0};
+    %end;
+    .thread T_4;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "regfile_tb.v";
+    "regfile.v";
