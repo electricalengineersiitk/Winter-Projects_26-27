@@ -1,0 +1,82 @@
+$date
+	Sat Dec 12 13:26:30 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_sub3 $end
+$var wire 1 ! ovf $end
+$var wire 3 " out [2:0] $end
+$var reg 3 # in1 [2:0] $end
+$var reg 3 $ in2 [2:0] $end
+$scope module dut $end
+$var wire 3 % in1 [2:0] $end
+$var wire 3 & in2 [2:0] $end
+$var wire 1 ! ovf $end
+$var wire 4 ' total [3:0] $end
+$var wire 3 ( out [2:0] $end
+$var wire 4 ) ext2_comp [3:0] $end
+$var wire 4 * ext1 [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b11 *
+b1111 )
+b10 (
+b10 '
+b1 &
+b11 %
+b1 $
+b11 #
+b10 "
+0!
+$end
+#10000
+b10 )
+b0 "
+b0 (
+b0 '
+b1110 *
+b110 $
+b110 &
+b110 #
+b110 %
+#20000
+b0 )
+b101 "
+b101 (
+b1101 '
+b1101 *
+b0 $
+b0 &
+b101 #
+b101 %
+#30000
+b11 )
+b11 "
+b11 (
+b11 '
+b0 *
+b101 $
+b101 &
+b0 #
+b0 %
+#40000
+b1101 )
+b110 "
+b110 (
+b1110 '
+b1 *
+b11 $
+b11 &
+b1 #
+b1 %
+#50000

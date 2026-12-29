@@ -1,0 +1,8 @@
+VCD info: dumpfile sub_3b.vcd opened for output.
+t=0  a=011 (3)  b=001 (1)  |  diff=010 (2)
+t=10  a=111 (-1)  b=101 (-3)  |  diff=010 (2)
+t=20  a=010 (2)  b=010 (2)  |  diff=000 (0)
+t=30  a=101 (-3)  b=101 (-3)  |  diff=000 (0)
+t=40  a=001 (1)  b=011 (3)  |  diff=110 (-2)
+t=50  a=100 (-4)  b=111 (-1)  |  diff=101 (-3)
+tb_sub_3b.v:22: $finish called at 60 (1s)

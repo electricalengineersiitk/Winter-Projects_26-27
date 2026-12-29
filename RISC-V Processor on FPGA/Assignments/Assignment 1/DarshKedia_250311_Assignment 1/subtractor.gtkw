@@ -1,0 +1,14 @@
+[dumpfile] "subtractor.vcd"
+[timestart] 0
+[size] 1400 520
+[pos] 0 0
+[treeopen] subtractor_tb.
+[sst_width] 220
+[signals_width] 200
+[sst_expanded] 1
+@424
+subtractor_tb.a[2:0]
+subtractor_tb.b[2:0]
+subtractor_tb.diff[3:0]
+@28
+subtractor_tb.diff[3:0]

@@ -1,0 +1,12 @@
+[*] GTKWave save file: open with  gtkwave immgen.gtkw
+[dumpfile] "immgen.vcd"
+[size] 1600 600
+@820
+immgen_tb.fmt[31:0]
+@22
+immgen_tb.instr[31:0]
+immgen_tb.imm[31:0]
+@424
+immgen_tb.imm[31:0]
+@28
+immgen_tb.imm_bit0

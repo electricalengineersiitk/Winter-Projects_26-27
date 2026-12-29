@@ -1,0 +1,96 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x102f3a700 .scope module, "subtractor_3bit_tb" "subtractor_3bit_tb" 2 2;
+ .timescale -9 -12;
+v0x102f41270_0 .var/s "A", 2 0;
+v0x9f2844000_0 .var/s "B", 2 0;
+v0x9f28440a0_0 .net/s "diff", 3 0, L_0x102f41630;  1 drivers
+S_0x102f3a880 .scope module, "uut" "subtractor_3bit" 2 6, 3 1 0, S_0x102f3a700;
+ .timescale 0 0;
+    .port_info 0 /INPUT 3 "A";
+    .port_info 1 /INPUT 3 "B";
+    .port_info 2 /OUTPUT 4 "diff";
+L_0x102f3f960 .functor NOT 4, L_0x102f414f0, C4<0000>, C4<0000>, C4<0000>;
+v0x102f3e770_0 .net/s "A", 2 0, v0x102f41270_0;  1 drivers
+v0x102f3f8c0_0 .net "A_ext", 3 0, L_0x102f413b0;  1 drivers
+v0x102f3f540_0 .net/s "B", 2 0, v0x9f2844000_0;  1 drivers
+v0x102f38770_0 .net "B_ext", 3 0, L_0x102f414f0;  1 drivers
+v0x102f38810_0 .net "B_neg", 3 0, L_0x102f41590;  1 drivers
+v0x102f388b0_0 .net *"_ivl_1", 0 0, L_0x102f41310;  1 drivers
+L_0x9f2c54010 .functor BUFT 1, C4<0001>, C4<0>, C4<0>, C4<0>;
+v0x102f38950_0 .net/2u *"_ivl_10", 3 0, L_0x9f2c54010;  1 drivers
+v0x102f389f0_0 .net *"_ivl_5", 0 0, L_0x102f41450;  1 drivers
+v0x102f41130_0 .net *"_ivl_8", 3 0, L_0x102f3f960;  1 drivers
+v0x102f411d0_0 .net/s "diff", 3 0, L_0x102f41630;  alias, 1 drivers
+L_0x102f41310 .part v0x102f41270_0, 2, 1;
+L_0x102f413b0 .concat [ 3 1 0 0], v0x102f41270_0, L_0x102f41310;
+L_0x102f41450 .part v0x9f2844000_0, 2, 1;
+L_0x102f414f0 .concat [ 3 1 0 0], v0x9f2844000_0, L_0x102f41450;
+L_0x102f41590 .arith/sum 4, L_0x102f3f960, L_0x9f2c54010;
+L_0x102f41630 .arith/sum 4, L_0x102f413b0, L_0x102f41590;
+    .scope S_0x102f3a700;
+T_0 ;
+    %vpi_call 2 9 "$dumpfile", "subtractor.vcd" {0 0 0};
+    %vpi_call 2 10 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x102f3a700 {0 0 0};
+    %vpi_call 2 11 "$monitor", "t=%0t A=%0d B=%0d diff=%0d", $time, v0x102f41270_0, v0x9f2844000_0, v0x9f28440a0_0 {0 0 0};
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 5, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 0, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 3, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %pushi/vec4 5, 0, 3;
+    %store/vec4 v0x102f41270_0, 0, 3;
+    %pushi/vec4 7, 0, 3;
+    %store/vec4 v0x9f2844000_0, 0, 3;
+    %delay 10000, 0;
+    %vpi_call 2 26 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "subtractor_3bit_tb.v";
+    "subtractor_3bit.v";

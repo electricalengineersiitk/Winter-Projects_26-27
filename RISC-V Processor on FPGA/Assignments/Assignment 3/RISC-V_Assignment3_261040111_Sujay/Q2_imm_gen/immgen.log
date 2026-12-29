@@ -1,0 +1,11 @@
+--- Immediate Generator Simulation Log ---
+PASS | time=10000 | instr=01908113 | imm=25 (0x00000019) | bit0=1
+PASS | time=20000 | instr=ff408113 | imm=-12 (0xfffffff4) | bit0=0
+PASS | time=30000 | instr=ffc12183 | imm=-4 (0xfffffffc) | bit0=0
+PASS | time=40000 | instr=02412423 | imm=40 (0x00000028) | bit0=0
+PASS | time=50000 | instr=fe412823 | imm=-16 (0xfffffff0) | bit0=0
+PASS | time=60000 | instr=00208863 | imm=16 (0x00000010) | bit0=0
+PASS | time=70000 | instr=fe208ce3 | imm=-8 (0xfffffff8) | bit0=0
+PASS | time=80000 | instr=002081b3 | imm=0 (0x00000000) | bit0=0
+------------------------------------------
+ALL TESTS PASSED
