@@ -1,0 +1,161 @@
+options:
+  parameters:
+    id: stage_q5
+    title: Week 1 Assignment
+    generate_options: qt_gui
+    output_language: python
+  states:
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '32000'
+  states:
+    coordinate:
+    - 200
+    - 12
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable_qtgui_range
+  parameters:
+    start: '-24000'
+    stop: '24000'
+    step: '100'
+    value: '1000'
+    label: freq
+    rangeType: float
+    widget: counter_slider
+  states:
+    coordinate:
+    - 320
+    - 12
+    rotation: 0
+    state: enabled
+- name: noise_amp
+  id: variable_qtgui_range
+  parameters:
+    start: '0.0'
+    stop: '4.0'
+    step: '0.05'
+    value: '0.0'
+    label: noise_amp
+    rangeType: float
+    widget: counter_slider
+  states:
+    coordinate:
+    - 480
+    - 12
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_x_0
+  id: analog_sig_source_x
+  parameters:
+    type: complex
+    samp_rate: samp_rate
+    waveform: analog.GR_COS_WAVE
+    freq: freq
+    amp: '1'
+    offset: '0'
+    phase: '0'
+  states:
+    coordinate:
+    - 32
+    - 160
+    rotation: 0
+    state: enabled
+- name: analog_noise_source_x_0
+  id: analog_noise_source_x
+  parameters:
+    type: complex
+    noise_type: analog.GR_GAUSSIAN
+    amp: noise_amp
+    seed: '42'
+  states:
+    coordinate:
+    - 272
+    - 460
+    rotation: 0
+    state: enabled
+- name: blocks_add_xx_0
+  id: blocks_add_xx
+  parameters:
+    type: complex
+    num_inputs: '2'
+  states:
+    coordinate:
+    - 496
+    - 360
+    rotation: 0
+    state: enabled
+- name: blocks_throttle2_0
+  id: blocks_throttle2
+  parameters:
+    type: complex
+    samples_per_second: samp_rate
+  states:
+    coordinate:
+    - 600
+    - 372
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    type: complex
+    name: '"Time Sink"'
+    size: '1024'
+    srate: samp_rate
+    nconnections: '1'
+    ymin: '-3'
+    ymax: '3'
+  states:
+    coordinate:
+    - 848
+    - 200
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    type: complex
+    name: '"Frequency Sink"'
+    fftsize: '1024'
+    bw: samp_rate
+    fc: '0'
+    nconnections: '1'
+  states:
+    coordinate:
+    - 848
+    - 360
+    rotation: 0
+    state: enabled
+connections:
+- - analog_noise_source_x_0
+  - '0'
+  - blocks_add_xx_0
+  - '1'
+- - blocks_add_xx_0
+  - '0'
+  - blocks_throttle2_0
+  - '0'
+- - blocks_throttle2_0
+  - '0'
+  - qtgui_time_sink_x_0
+  - '0'
+- - blocks_throttle2_0
+  - '0'
+  - qtgui_freq_sink_x_0
+  - '0'
+- - analog_sig_source_x_0
+  - '0'
+  - blocks_add_xx_0
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

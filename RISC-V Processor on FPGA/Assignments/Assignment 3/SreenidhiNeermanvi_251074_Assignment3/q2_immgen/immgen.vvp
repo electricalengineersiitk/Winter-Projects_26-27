@@ -1,0 +1,322 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_011A7CA8 .scope module, "immgen_tb" "immgen_tb" 2 2;
+ .timescale 0 0;
+v011A4FF8_0 .net "imm", 31 0, v011AD998_0; 1 drivers
+v011A3218_0 .var "instr", 31 0;
+S_011A7E40 .scope task, "check" "check" 2 13, 2 13, S_011A7CA8;
+ .timescale 0 0;
+v011A4FA0_0 .var "expected", 31 0;
+TD_immgen_tb.check ;
+    %load/v 8, v011A4FF8_0, 32;
+    %load/v 40, v011A4FA0_0, 32;
+    %cmp/u 8, 40, 32;
+    %jmp/0xz  T_0.0, 6;
+    %vpi_call 2 17 "$display", "PASS: instr=%h imm=%h", v011A3218_0, v011A4FF8_0;
+    %jmp T_0.1;
+T_0.0 ;
+    %vpi_call 2 19 "$display", "FAIL: instr=%h imm=%h expected=%h", v011A3218_0, v011A4FF8_0, v011A4FA0_0;
+T_0.1 ;
+    %end;
+S_011A7B10 .scope module, "dut" "immgen" 2 7, 3 1, S_011A7CA8;
+ .timescale 0 0;
+v011AD998_0 .var "imm", 31 0;
+v011A4F48_0 .net "instr", 31 0, v011A3218_0; 1 drivers
+E_011A9C58 .event edge, v011A4F48_0;
+    .scope S_011A7B10;
+T_1 ;
+    %wait E_011A9C58;
+    %load/v 8, v011A4F48_0, 7; Only need 7 of 32 bits
+; Save base=8 wid=7 in lookaside.
+    %cmpi/u 8, 19, 7;
+    %jmp/1 T_1.0, 6;
+    %cmpi/u 8, 3, 7;
+    %jmp/1 T_1.1, 6;
+    %cmpi/u 8, 35, 7;
+    %jmp/1 T_1.2, 6;
+    %cmpi/u 8, 99, 7;
+    %jmp/1 T_1.3, 6;
+    %set/v v011AD998_0, 0, 32;
+    %jmp T_1.5;
+T_1.0 ;
+    %ix/load 1, 20, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.6, 4;
+    %load/x1p 40, v011A4F48_0, 12;
+    %jmp T_1.7;
+T_1.6 ;
+    %mov 40, 2, 12;
+T_1.7 ;
+    %mov 8, 40, 12; Move signal select into place
+    %ix/load 1, 31, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.8, 4;
+    %load/x1p 60, v011A4F48_0, 1;
+    %jmp T_1.9;
+T_1.8 ;
+    %mov 60, 2, 1;
+T_1.9 ;
+    %mov 40, 60, 1; Move signal select into place
+    %mov 59, 40, 1; Repetition 20
+    %mov 58, 40, 1; Repetition 19
+    %mov 57, 40, 1; Repetition 18
+    %mov 56, 40, 1; Repetition 17
+    %mov 55, 40, 1; Repetition 16
+    %mov 54, 40, 1; Repetition 15
+    %mov 53, 40, 1; Repetition 14
+    %mov 52, 40, 1; Repetition 13
+    %mov 51, 40, 1; Repetition 12
+    %mov 50, 40, 1; Repetition 11
+    %mov 49, 40, 1; Repetition 10
+    %mov 48, 40, 1; Repetition 9
+    %mov 47, 40, 1; Repetition 8
+    %mov 46, 40, 1; Repetition 7
+    %mov 45, 40, 1; Repetition 6
+    %mov 44, 40, 1; Repetition 5
+    %mov 43, 40, 1; Repetition 4
+    %mov 42, 40, 1; Repetition 3
+    %mov 41, 40, 1; Repetition 2
+    %mov 20, 40, 20;
+    %set/v v011AD998_0, 8, 32;
+    %jmp T_1.5;
+T_1.1 ;
+    %ix/load 1, 20, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.10, 4;
+    %load/x1p 40, v011A4F48_0, 12;
+    %jmp T_1.11;
+T_1.10 ;
+    %mov 40, 2, 12;
+T_1.11 ;
+    %mov 8, 40, 12; Move signal select into place
+    %ix/load 1, 31, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.12, 4;
+    %load/x1p 60, v011A4F48_0, 1;
+    %jmp T_1.13;
+T_1.12 ;
+    %mov 60, 2, 1;
+T_1.13 ;
+    %mov 40, 60, 1; Move signal select into place
+    %mov 59, 40, 1; Repetition 20
+    %mov 58, 40, 1; Repetition 19
+    %mov 57, 40, 1; Repetition 18
+    %mov 56, 40, 1; Repetition 17
+    %mov 55, 40, 1; Repetition 16
+    %mov 54, 40, 1; Repetition 15
+    %mov 53, 40, 1; Repetition 14
+    %mov 52, 40, 1; Repetition 13
+    %mov 51, 40, 1; Repetition 12
+    %mov 50, 40, 1; Repetition 11
+    %mov 49, 40, 1; Repetition 10
+    %mov 48, 40, 1; Repetition 9
+    %mov 47, 40, 1; Repetition 8
+    %mov 46, 40, 1; Repetition 7
+    %mov 45, 40, 1; Repetition 6
+    %mov 44, 40, 1; Repetition 5
+    %mov 43, 40, 1; Repetition 4
+    %mov 42, 40, 1; Repetition 3
+    %mov 41, 40, 1; Repetition 2
+    %mov 20, 40, 20;
+    %set/v v011AD998_0, 8, 32;
+    %jmp T_1.5;
+T_1.2 ;
+    %ix/load 1, 7, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.14, 4;
+    %load/x1p 40, v011A4F48_0, 5;
+    %jmp T_1.15;
+T_1.14 ;
+    %mov 40, 2, 5;
+T_1.15 ;
+    %mov 8, 40, 5; Move signal select into place
+    %ix/load 1, 25, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.16, 4;
+    %load/x1p 40, v011A4F48_0, 7;
+    %jmp T_1.17;
+T_1.16 ;
+    %mov 40, 2, 7;
+T_1.17 ;
+    %mov 13, 40, 7; Move signal select into place
+    %ix/load 1, 31, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.18, 4;
+    %load/x1p 60, v011A4F48_0, 1;
+    %jmp T_1.19;
+T_1.18 ;
+    %mov 60, 2, 1;
+T_1.19 ;
+    %mov 40, 60, 1; Move signal select into place
+    %mov 59, 40, 1; Repetition 20
+    %mov 58, 40, 1; Repetition 19
+    %mov 57, 40, 1; Repetition 18
+    %mov 56, 40, 1; Repetition 17
+    %mov 55, 40, 1; Repetition 16
+    %mov 54, 40, 1; Repetition 15
+    %mov 53, 40, 1; Repetition 14
+    %mov 52, 40, 1; Repetition 13
+    %mov 51, 40, 1; Repetition 12
+    %mov 50, 40, 1; Repetition 11
+    %mov 49, 40, 1; Repetition 10
+    %mov 48, 40, 1; Repetition 9
+    %mov 47, 40, 1; Repetition 8
+    %mov 46, 40, 1; Repetition 7
+    %mov 45, 40, 1; Repetition 6
+    %mov 44, 40, 1; Repetition 5
+    %mov 43, 40, 1; Repetition 4
+    %mov 42, 40, 1; Repetition 3
+    %mov 41, 40, 1; Repetition 2
+    %mov 20, 40, 20;
+    %set/v v011AD998_0, 8, 32;
+    %jmp T_1.5;
+T_1.3 ;
+    %mov 8, 0, 1;
+    %ix/load 1, 8, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.20, 4;
+    %load/x1p 40, v011A4F48_0, 4;
+    %jmp T_1.21;
+T_1.20 ;
+    %mov 40, 2, 4;
+T_1.21 ;
+    %mov 9, 40, 4; Move signal select into place
+    %ix/load 1, 25, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.22, 4;
+    %load/x1p 40, v011A4F48_0, 6;
+    %jmp T_1.23;
+T_1.22 ;
+    %mov 40, 2, 6;
+T_1.23 ;
+    %mov 13, 40, 6; Move signal select into place
+    %ix/load 1, 7, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.24, 4;
+    %load/x1p 40, v011A4F48_0, 1;
+    %jmp T_1.25;
+T_1.24 ;
+    %mov 40, 2, 1;
+T_1.25 ;
+    %mov 19, 40, 1; Move signal select into place
+    %ix/load 1, 31, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.26, 4;
+    %load/x1p 40, v011A4F48_0, 1;
+    %jmp T_1.27;
+T_1.26 ;
+    %mov 40, 2, 1;
+T_1.27 ;
+    %mov 20, 40, 1; Move signal select into place
+    %ix/load 1, 31, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.28, 4;
+    %load/x1p 59, v011A4F48_0, 1;
+    %jmp T_1.29;
+T_1.28 ;
+    %mov 59, 2, 1;
+T_1.29 ;
+    %mov 40, 59, 1; Move signal select into place
+    %mov 58, 40, 1; Repetition 19
+    %mov 57, 40, 1; Repetition 18
+    %mov 56, 40, 1; Repetition 17
+    %mov 55, 40, 1; Repetition 16
+    %mov 54, 40, 1; Repetition 15
+    %mov 53, 40, 1; Repetition 14
+    %mov 52, 40, 1; Repetition 13
+    %mov 51, 40, 1; Repetition 12
+    %mov 50, 40, 1; Repetition 11
+    %mov 49, 40, 1; Repetition 10
+    %mov 48, 40, 1; Repetition 9
+    %mov 47, 40, 1; Repetition 8
+    %mov 46, 40, 1; Repetition 7
+    %mov 45, 40, 1; Repetition 6
+    %mov 44, 40, 1; Repetition 5
+    %mov 43, 40, 1; Repetition 4
+    %mov 42, 40, 1; Repetition 3
+    %mov 41, 40, 1; Repetition 2
+    %mov 21, 40, 19;
+    %set/v v011AD998_0, 8, 32;
+    %jmp T_1.5;
+T_1.5 ;
+    %jmp T_1;
+    .thread T_1, $push;
+    .scope S_011A7CA8;
+T_2 ;
+    %vpi_call 2 26 "$dumpfile", "immgen.vcd";
+    %vpi_call 2 27 "$dumpvars", 1'sb0, S_011A7CA8;
+    %movi 8, 5275923, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %movi 8, 5, 32;
+    %set/v v011A4FA0_0, 8, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %movi 8, 4286611731, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %movi 8, 4294967288, 32;
+    %set/v v011A4FA0_0, 8, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %movi 8, 21012739, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %movi 8, 20, 32;
+    %set/v v011A4FA0_0, 8, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %movi 8, 4290814211, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %movi 8, 4294967292, 32;
+    %set/v v011A4FA0_0, 8, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %movi 8, 2139683, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %movi 8, 12, 32;
+    %set/v v011A4FA0_0, 8, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %movi 8, 4263554083, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %movi 8, 4294967288, 32;
+    %set/v v011A4FA0_0, 8, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %movi 8, 2132067, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %movi 8, 16, 32;
+    %set/v v011A4FA0_0, 8, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %movi 8, 4263545059, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %movi 8, 4294967280, 32;
+    %set/v v011A4FA0_0, 8, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %movi 8, 127, 32;
+    %set/v v011A3218_0, 8, 32;
+    %delay 10, 0;
+    %set/v v011A4FA0_0, 0, 32;
+    %fork TD_immgen_tb.check, S_011A7E40;
+    %join;
+    %vpi_call 2 78 "$finish";
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "immgen_tb.v";
+    "immgen.v";
