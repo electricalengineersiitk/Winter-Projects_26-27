@@ -1,0 +1,21 @@
+VCD info: dumpfile regfile.vcd opened for output.
+PASS x5 before posedge: rdata1=00000000
+PASS x5 after posedge: rdata1=aaaa5555
+PASS port1 x5: rdata1=aaaa5555
+PASS port2 x10: rdata2=12345678
+PASS combinational port1: rdata1=12345678
+PASS combinational port2: rdata2=aaaa5555
+PASS write disabled x7: rdata1=00000000
+PASS x7 before rising edge: rdata1=00000000
+PASS x7 sampled at rising edge: rdata1=22222222
+PASS x7 stable while high: rdata1=22222222
+PASS x8 not written while high: rdata2=00000000
+PASS x8 not written on negedge: rdata2=00000000
+PASS x0 port1: rdata1=00000000
+PASS x0 port2: rdata2=00000000
+PASS x5 intact: rdata1=aaaa5555
+PASS x10 intact: rdata2=12345678
+PASS x31 port1: rdata1=ffffffff
+PASS x31 port2: rdata2=ffffffff
+ALL REGFILE TESTS PASSED
+regfile_tb.v:66: $finish called at 97000 (1ps)
