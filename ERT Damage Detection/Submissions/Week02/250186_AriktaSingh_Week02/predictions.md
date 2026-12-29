@@ -1,0 +1,2 @@
+# My prediction (before attempting C.4)
+More defects will be visible far from the centre(dist. > 0.6) because ERT is more sensitive to the defects near the boundry as defects near the centre changes the boundary voltages far less (around 20 times or similar) masking effects by noise.

@@ -1,0 +1,183 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_01363550 .scope module, "regfile_tb" "regfile_tb" 2 2;
+ .timescale 0 0;
+v01370DE0_0 .var "clk", 0 0;
+v01370F40_0 .var "raddr1", 4 0;
+v01371048_0 .var "raddr2", 4 0;
+v013710A0_0 .net "rdata1", 31 0, L_01371410; 1 drivers
+v013710F8_0 .net "rdata2", 31 0, L_0139F0E8; 1 drivers
+v01370F98_0 .var "waddr", 4 0;
+v013712B0_0 .var "wdata", 31 0;
+v01370E38_0 .var "we", 0 0;
+E_0133AC48 .event negedge, v01370CD8_0;
+S_01363220 .scope module, "dut" "regfile" 2 11, 3 2, S_01363550;
+ .timescale 0 0;
+v013660E0_0 .net *"_s0", 4 0, C4<00000>; 1 drivers
+v0133A208_0 .net *"_s10", 4 0, C4<00000>; 1 drivers
+v0133B8F0_0 .net *"_s12", 0 0, L_01370D30; 1 drivers
+v0133A2C8_0 .net *"_s14", 31 0, C4<00000000000000000000000000000000>; 1 drivers
+v01371AA8_0 .net *"_s16", 31 0, L_0139F400; 1 drivers
+v01371B00_0 .net *"_s2", 0 0, L_01371360; 1 drivers
+v01371B58_0 .net *"_s4", 31 0, C4<00000000000000000000000000000000>; 1 drivers
+v01333218_0 .net *"_s6", 31 0, L_01371308; 1 drivers
+v01370CD8_0 .net "clk", 0 0, v01370DE0_0; 1 drivers
+v013711A8_0 .var/i "i", 31 0;
+v013713B8_0 .net "raddr1", 4 0, v01370F40_0; 1 drivers
+v01370D88_0 .net "raddr2", 4 0, v01371048_0; 1 drivers
+v01371150_0 .alias "rdata1", 31 0, v013710A0_0;
+v01370FF0_0 .alias "rdata2", 31 0, v013710F8_0;
+v01371200 .array "regs", 31 0, 31 0;
+v01370E90_0 .net "waddr", 4 0, v01370F98_0; 1 drivers
+v01370EE8_0 .net "wdata", 31 0, v013712B0_0; 1 drivers
+v01371258_0 .net "we", 0 0, v01370E38_0; 1 drivers
+E_0133AC68 .event posedge, v01370CD8_0;
+L_01371360 .cmp/eq 5, v01370F40_0, C4<00000>;
+L_01371308 .array/port v01371200, v01370F40_0;
+L_01371410 .functor MUXZ 32, L_01371308, C4<00000000000000000000000000000000>, L_01371360, C4<>;
+L_01370D30 .cmp/eq 5, v01371048_0, C4<00000>;
+L_0139F400 .array/port v01371200, v01371048_0;
+L_0139F0E8 .functor MUXZ 32, L_0139F400, C4<00000000000000000000000000000000>, L_01370D30, C4<>;
+    .scope S_01363220;
+T_0 ;
+    %set/v v013711A8_0, 0, 32;
+T_0.0 ;
+    %load/v 8, v013711A8_0, 32;
+   %cmpi/s 8, 32, 32;
+    %jmp/0xz T_0.1, 5;
+    %ix/getv/s 3, v013711A8_0;
+   %jmp/1 t_0, 4;
+   %ix/load 1, 0, 0;
+   %set/av v01371200, 0, 32;
+t_0 ;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v013711A8_0, 32;
+    %set/v v013711A8_0, 8, 32;
+    %jmp T_0.0;
+T_0.1 ;
+    %end;
+    .thread T_0;
+    .scope S_01363220;
+T_1 ;
+    %wait E_0133AC68;
+    %load/v 8, v01371258_0, 1;
+    %load/v 9, v01370E90_0, 5;
+    %cmpi/u 9, 0, 5;
+    %inv 4, 1;
+    %mov 9, 4, 1;
+    %and 8, 9, 1;
+    %jmp/0xz  T_1.0, 8;
+    %load/v 8, v01370EE8_0, 32;
+    %ix/getv 3, v01370E90_0;
+    %jmp/1 t_1, 4;
+    %ix/load 0, 32, 0; word width
+    %ix/load 1, 0, 0; part off
+    %assign/av v01371200, 0, 8;
+t_1 ;
+T_1.0 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_01363550;
+T_2 ;
+    %delay 5, 0;
+    %load/v 8, v01370DE0_0, 1;
+    %inv 8, 1;
+    %set/v v01370DE0_0, 8, 1;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_01363550;
+T_3 ;
+    %vpi_call 2 28 "$dumpfile", "regfile.vcd";
+    %vpi_call 2 29 "$dumpvars", 1'sb0, S_01363550;
+    %set/v v01370DE0_0, 0, 1;
+    %set/v v01370E38_0, 0, 1;
+    %set/v v01370F40_0, 0, 5;
+    %set/v v01371048_0, 0, 5;
+    %set/v v01370F98_0, 0, 5;
+    %set/v v013712B0_0, 0, 32;
+    %delay 2, 0;
+    %wait E_0133AC48;
+    %set/v v01370E38_0, 1, 1;
+    %movi 8, 1, 5;
+    %set/v v01370F98_0, 8, 5;
+    %movi 8, 100, 32;
+    %set/v v013712B0_0, 8, 32;
+    %delay 2, 0;
+    %movi 8, 1, 5;
+    %set/v v01370F40_0, 8, 5;
+    %delay 1, 0;
+    %vpi_call 2 51 "$display", "Before rising edge: rdata1 = %d", v013710A0_0;
+    %wait E_0133AC68;
+    %delay 1, 0;
+    %vpi_call 2 56 "$display", "After writing x1: rdata1 = %d", v013710A0_0;
+    %wait E_0133AC48;
+    %movi 8, 2, 5;
+    %set/v v01370F98_0, 8, 5;
+    %movi 8, 200, 32;
+    %set/v v013712B0_0, 8, 32;
+    %wait E_0133AC68;
+    %delay 1, 0;
+    %movi 8, 1, 5;
+    %set/v v01370F40_0, 8, 5;
+    %movi 8, 2, 5;
+    %set/v v01371048_0, 8, 5;
+    %delay 1, 0;
+    %vpi_call 2 72 "$display", "Read port 1 (x1) = %d", v013710A0_0;
+    %vpi_call 2 73 "$display", "Read port 2 (x2) = %d", v013710F8_0;
+    %wait E_0133AC48;
+    %set/v v01370E38_0, 0, 1;
+    %movi 8, 1, 5;
+    %set/v v01370F98_0, 8, 5;
+    %movi 8, 500, 32;
+    %set/v v013712B0_0, 8, 32;
+    %wait E_0133AC68;
+    %delay 1, 0;
+    %movi 8, 1, 5;
+    %set/v v01370F40_0, 8, 5;
+    %delay 1, 0;
+    %vpi_call 2 88 "$display", "After write with we=0, x1 = %d", v013710A0_0;
+    %movi 8, 2, 5;
+    %set/v v01370F40_0, 8, 5;
+    %movi 8, 1, 5;
+    %set/v v01371048_0, 8, 5;
+    %delay 1, 0;
+    %vpi_call 2 97 "$display", "Combinational read port 1 = %d", v013710A0_0;
+    %vpi_call 2 98 "$display", "Combinational read port 2 = %d", v013710F8_0;
+    %wait E_0133AC48;
+    %set/v v01370E38_0, 1, 1;
+    %set/v v01370F98_0, 0, 5;
+    %movi 8, 99, 32;
+    %set/v v013712B0_0, 8, 32;
+    %wait E_0133AC68;
+    %delay 1, 0;
+    %set/v v01370F40_0, 0, 5;
+    %movi 8, 1, 5;
+    %set/v v01371048_0, 8, 5;
+    %delay 1, 0;
+    %vpi_call 2 114 "$display", "Read x0 = %d", v013710A0_0;
+    %vpi_call 2 115 "$display", "Read x1 = %d", v013710F8_0;
+    %wait E_0133AC48;
+    %movi 8, 3, 5;
+    %set/v v01370F98_0, 8, 5;
+    %movi 8, 300, 32;
+    %set/v v013712B0_0, 8, 32;
+    %wait E_0133AC68;
+    %delay 1, 0;
+    %movi 8, 3, 5;
+    %set/v v01370F40_0, 8, 5;
+    %delay 1, 0;
+    %vpi_call 2 130 "$display", "After writing x3 = %d", v013710A0_0;
+    %vpi_call 2 132 "$display", "Simulation completed";
+    %vpi_call 2 134 "$finish";
+    %end;
+    .thread T_3;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "regfile_tb.v";
+    "regfile.v";
