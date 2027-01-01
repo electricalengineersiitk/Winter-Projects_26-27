@@ -1,0 +1,1 @@
+i think the model will predict defects newr the edge more accurately since voltage signal is stronger in that region as median peak calculated in part B2 is much higher
