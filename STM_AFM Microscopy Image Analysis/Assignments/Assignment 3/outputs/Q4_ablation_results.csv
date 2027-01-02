@@ -1,0 +1,15 @@
+Image,Feature Combination,Silhouette Score
+img1,Texture,0.2145197791340413
+img1,Frequency,0.26067131757736206
+img1,Colour,0.2775829705613085
+img1,Texture + Frequency,0.19903005461643472
+img1,Texture + Colour,0.18088461451119475
+img1,Frequency + Colour,0.23500333913142646
+img1,All Features,0.18754676772188072
+img2,Texture,0.16113260519184483
+img2,Frequency,0.17481303215026855
+img2,Colour,0.335267664100711
+img2,Texture + Frequency,0.15260079151750502
+img2,Texture + Colour,0.15673421965663276
+img2,Frequency + Colour,0.15582177378087309
+img2,All Features,0.15463637852001783
