@@ -11,3 +11,6 @@ This folder contains lecture slides, learning resources, and supplementary mater
 
 ## Week 2 – ML Basics and Image Restoration
 - [Lecture Material](https://docs.google.com/document/d/1s_fXLPyK7pdHt146UIluG8Tl2PzcPChNdtcRmOrsINc/edit?usp=sharing)
+
+## Week 3 – ML Applications
+- [Resources](https://docs.google.com/document/d/1rcmFAASAGYERILUnaPSQqq9waT7AqWOlwA_hvki96uY/edit?tab=t.0#heading=h.d05w6wkoxw94)
